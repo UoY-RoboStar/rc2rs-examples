@@ -1,0 +1,36 @@
+
+--
+-- RoboSim generator version 3.1.0.202611032216
+-- Automatically generated on 30-11-2026 17:23:07
+--
+
+include "core_timed_defs.csp"
+include "core_defs.csp"
+include "pre_pkg_taxi_sim_clone_normal_Turn_S_entry_j_4_7_t_4_7_op_15.csp"
+include "state_timed_defs.csp"
+include "pre_pkg_taxi_sim_defs.csp"
+include "robochart_defs.csp"
+include "../instantiations.csp"
+
+transparent wbisim
+channel r__
+-- generate pre_pkg_taxi_sim_OP_clone_normal_Turn_S_entry_j_4_7_t_4_7_op_15
+P_pre_pkg_taxi_sim_OP_clone_normal_Turn_S_entry_j_4_7_t_4_7_op_15 = let
+	id__ = 0
+	
+	
+	const_pre_pkg_taxi_sim_clone_normal_Turn_S_entry_j_4_7_t_4_7_op_15_angularSpeed1 = 0
+	
+	
+within
+	pre_pkg_taxi_sim::OP_clone_normal_Turn_S_entry_j_4_7_t_4_7_op_15::O__(id__,
+			    const_pre_pkg_taxi_sim_clone_normal_Turn_S_entry_j_4_7_t_4_7_op_15_angularSpeed1)
+assert P_pre_pkg_taxi_sim_OP_clone_normal_Turn_S_entry_j_4_7_t_4_7_op_15 :[deadlock-free]	
+assert P_pre_pkg_taxi_sim_OP_clone_normal_Turn_S_entry_j_4_7_t_4_7_op_15;RUN({r__}) :[deadlock-free]
+assert P_pre_pkg_taxi_sim_OP_clone_normal_Turn_S_entry_j_4_7_t_4_7_op_15 :[deterministic]
+assert P_pre_pkg_taxi_sim_OP_clone_normal_Turn_S_entry_j_4_7_t_4_7_op_15 :[divergence-free]
+-- timed deadlock free
+assert prioritise(P_pre_pkg_taxi_sim_OP_clone_normal_Turn_S_entry_j_4_7_t_4_7_op_15[[tock<-tock,tock<-tock']],<diff(Events,{tock',tock}),{tock}>)\{tock} :[divergence free [FD]]
+
+-- timelock free
+assert RUN({tock}) ||| CHAOS(diff(Events,{|tock|})) [F= P_pre_pkg_taxi_sim_OP_clone_normal_Turn_S_entry_j_4_7_t_4_7_op_15

@@ -1,0 +1,35 @@
+
+--
+-- RoboSim generator version 3.1.0.202611032216
+-- Automatically generated on 30-11-2026 15:57:56
+--
+
+include "rs_defs.csp"
+include "set_toolkit_defs.csp"
+include "core_timed_defs.csp"
+include "core_defs.csp"
+include "rs_clone_normal_IKSolver_Solve_entry_j_3_2_t_3_2_op_j_3_2_j_2_6.csp"
+include "state_timed_defs.csp"
+include "robochart_defs.csp"
+include "../instantiations.csp"
+
+transparent wbisim
+channel r__
+-- generate rs_OP_clone_normal_IKSolver_Solve_entry_j_3_2_t_3_2_op_j_3_2_j_2_6
+P_rs_OP_clone_normal_IKSolver_Solve_entry_j_3_2_t_3_2_op_j_3_2_j_2_6 = let
+	id__ = 0
+	
+	
+	
+	
+within
+	rs::OP_clone_normal_IKSolver_Solve_entry_j_3_2_t_3_2_op_j_3_2_j_2_6::O__(id__)
+assert P_rs_OP_clone_normal_IKSolver_Solve_entry_j_3_2_t_3_2_op_j_3_2_j_2_6 :[deadlock-free]	
+assert P_rs_OP_clone_normal_IKSolver_Solve_entry_j_3_2_t_3_2_op_j_3_2_j_2_6;RUN({r__}) :[deadlock-free]
+assert P_rs_OP_clone_normal_IKSolver_Solve_entry_j_3_2_t_3_2_op_j_3_2_j_2_6 :[deterministic]
+assert P_rs_OP_clone_normal_IKSolver_Solve_entry_j_3_2_t_3_2_op_j_3_2_j_2_6 :[divergence-free]
+-- timed deadlock free
+assert prioritise(P_rs_OP_clone_normal_IKSolver_Solve_entry_j_3_2_t_3_2_op_j_3_2_j_2_6[[tock<-tock,tock<-tock']],<diff(Events,{tock',tock}),{tock}>)\{tock} :[divergence free [FD]]
+
+-- timelock free
+assert RUN({tock}) ||| CHAOS(diff(Events,{|tock|})) [F= P_rs_OP_clone_normal_IKSolver_Solve_entry_j_3_2_t_3_2_op_j_3_2_j_2_6

@@ -1,0 +1,35 @@
+
+--
+-- RoboSim generator version 3.1.0.202611032216
+-- Automatically generated on 30-11-2026 15:57:56
+--
+
+include "rs_defs.csp"
+include "set_toolkit_defs.csp"
+include "core_timed_defs.csp"
+include "core_defs.csp"
+include "state_timed_defs.csp"
+include "rs_opFinalDuring_clone_deadlineAction_normal_AppleHarvestControl_LocalizeFruit_Solving_t2_op_t_i_f_S0.csp"
+include "robochart_defs.csp"
+include "../instantiations.csp"
+
+transparent wbisim
+channel r__
+-- generate rs_OP_opFinalDuring_clone_deadlineAction_normal_AppleHarvestControl_LocalizeFruit_Solving_t2_op_t_i_f_S0
+P_rs_OP_opFinalDuring_clone_deadlineAction_normal_AppleHarvestControl_LocalizeFruit_Solving_t2_op_t_i_f_S0 = let
+	id__ = 0
+	
+	
+	
+	
+within
+	rs::OP_opFinalDuring_clone_deadlineAction_normal_AppleHarvestControl_LocalizeFruit_Solving_t2_op_t_i_f_S0::O__(id__)
+assert P_rs_OP_opFinalDuring_clone_deadlineAction_normal_AppleHarvestControl_LocalizeFruit_Solving_t2_op_t_i_f_S0 :[deadlock-free]	
+assert P_rs_OP_opFinalDuring_clone_deadlineAction_normal_AppleHarvestControl_LocalizeFruit_Solving_t2_op_t_i_f_S0;RUN({r__}) :[deadlock-free]
+assert P_rs_OP_opFinalDuring_clone_deadlineAction_normal_AppleHarvestControl_LocalizeFruit_Solving_t2_op_t_i_f_S0 :[deterministic]
+assert P_rs_OP_opFinalDuring_clone_deadlineAction_normal_AppleHarvestControl_LocalizeFruit_Solving_t2_op_t_i_f_S0 :[divergence-free]
+-- timed deadlock free
+assert prioritise(P_rs_OP_opFinalDuring_clone_deadlineAction_normal_AppleHarvestControl_LocalizeFruit_Solving_t2_op_t_i_f_S0[[tock<-tock,tock<-tock']],<diff(Events,{tock',tock}),{tock}>)\{tock} :[divergence free [FD]]
+
+-- timelock free
+assert RUN({tock}) ||| CHAOS(diff(Events,{|tock|})) [F= P_rs_OP_opFinalDuring_clone_deadlineAction_normal_AppleHarvestControl_LocalizeFruit_Solving_t2_op_t_i_f_S0

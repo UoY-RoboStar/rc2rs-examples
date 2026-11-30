@@ -1,0 +1,45 @@
+
+--
+-- RoboSim generator version 3.1.0.202611032216
+-- Automatically generated on 30-11-2026 14:34:52
+--
+
+include "set_toolkit_defs.csp"
+include "core_timed_defs.csp"
+include "core_defs.csp"
+include "sim_AppleHarvestControl.csp"
+include "state_timed_defs.csp"
+include "sim_defs.csp"
+include "robochart_defs.csp"
+include "../instantiations.csp"
+
+transparent wbisim
+channel r__
+-- generate sim_AppleHarvestControl
+P_sim_AppleHarvestControl = let
+	cycle_sim_AppleHarvestControl_AppleHarvestControl = 1
+	id__ = 0
+	
+	
+	
+within
+	sim_AppleHarvestControl::O__(
+		id__,
+		const_sim_AppleHarvestControl_hideTime,
+		const_sim_AppleHarvestControl_approachTime,
+		const_sim_AppleHarvestControl_graspTime,
+		const_sim_AppleHarvestControl_dropTime,
+		const_sim_AppleHarvestControl_pickTime,
+		const_sim_AppleHarvestControl_pickDeadl,
+		const_sim_AppleHarvestControl_homePos,
+		const_sim_AppleHarvestControl_storagePos
+	)
+assert P_sim_AppleHarvestControl :[deadlock-free]	
+assert P_sim_AppleHarvestControl;RUN({r__}) :[deadlock-free]
+assert P_sim_AppleHarvestControl :[deterministic]
+assert P_sim_AppleHarvestControl :[divergence-free]
+-- timed deadlock free
+assert prioritise(P_sim_AppleHarvestControl[[tock<-tock,tock<-tock']],<diff(Events,{tock',tock}),{tock}>)\{tock} :[divergence free [FD]]
+
+-- timelock free
+assert RUN({tock}) ||| CHAOS(diff(Events,{|tock|})) [F= P_sim_AppleHarvestControl

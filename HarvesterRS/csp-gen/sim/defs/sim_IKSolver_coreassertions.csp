@@ -1,0 +1,37 @@
+
+--
+-- RoboSim generator version 3.1.0.202611032216
+-- Automatically generated on 30-11-2026 14:34:52
+--
+
+include "set_toolkit_defs.csp"
+include "core_timed_defs.csp"
+include "core_defs.csp"
+include "state_timed_defs.csp"
+include "sim_IKSolver.csp"
+include "sim_defs.csp"
+include "robochart_defs.csp"
+include "../instantiations.csp"
+
+transparent wbisim
+channel r__
+-- generate sim_IKSolver
+P_sim_IKSolver = let
+	cycle_sim_IKSolver_IKSolver = 1
+	id__ = 0
+	
+	
+	
+within
+	sim_IKSolver::O__(
+		id__
+	)
+assert P_sim_IKSolver :[deadlock-free]	
+assert P_sim_IKSolver;RUN({r__}) :[deadlock-free]
+assert P_sim_IKSolver :[deterministic]
+assert P_sim_IKSolver :[divergence-free]
+-- timed deadlock free
+assert prioritise(P_sim_IKSolver[[tock<-tock,tock<-tock']],<diff(Events,{tock',tock}),{tock}>)\{tock} :[divergence free [FD]]
+
+-- timelock free
+assert RUN({tock}) ||| CHAOS(diff(Events,{|tock|})) [F= P_sim_IKSolver

@@ -1,0 +1,30 @@
+package pre_pkg_MicroControllerPkg_sim 
+import pre_pkg_main_sim::*
+controller MicroController {
+	requires Operations event turn : real
+	event obstacle : Loc
+	event flag
+	event stop
+	event resume 
+	event odometer : real
+	opref MicroController_ref_clone_normal_Movement_Exploring_entry = pre_pkg_MovementPkg_sim::clone_normal_Movement_Exploring_entry
+	opref MicroController_ref_clone_normal_Movement_Going_t6_op = pre_pkg_MovementPkg_sim::clone_normal_Movement_Going_t6_op
+	opref MicroController_ref_clone_normal_Movement_AvoidingAgain_t12_op = pre_pkg_MovementPkg_sim::clone_normal_Movement_AvoidingAgain_t12_op
+	opref MicroController_ref_clone_normal_Movement_Exploring_t21_op = pre_pkg_MovementPkg_sim::clone_normal_Movement_Exploring_t21_op
+	opref MicroController_ref_clone_normal_Movement_TryingAgain_t11_op = pre_pkg_MovementPkg_sim::clone_normal_Movement_TryingAgain_t11_op
+	opref MicroController_ref_clone_normal_Movement_Found_entry = pre_pkg_MovementPkg_sim::clone_normal_Movement_Found_entry
+	opref MicroController_ref_clone_normal_Movement_AvoidingAgain_t13_op = pre_pkg_MovementPkg_sim::clone_normal_Movement_AvoidingAgain_t13_op
+	opref MicroController_ref_clone_normal_Movement_Avoiding_entry = pre_pkg_MovementPkg_sim::clone_normal_Movement_Avoiding_entry
+	opref MicroController_ref_clone_normal_Movement_Found_entry_j_2_3_t_2_3_op_9 = pre_pkg_MovementPkg_sim::clone_normal_Movement_Found_entry_j_2_3_t_2_3_op_9
+	opref MicroController_ref_clone_waitOp_10 = pre_pkg_MovementPkg_sim::clone_waitOp_10
+	opref MicroController_ref_clone_normal_Movement_Avoiding_entry_i_t_op_11 = pre_pkg_MovementPkg_sim::clone_normal_Movement_Avoiding_entry_i_t_op_11
+	sref stm_ref0 = pre_pkg_MovementPkg_sim::Movement
+	connection MicroController on turn to stm_ref0 on turn
+	connection MicroController on obstacle to stm_ref0 on obstacle
+	connection stm_ref0 on flag to MicroController on flag
+	connection MicroController on resume to stm_ref0 on resume 
+	connection MicroController on odometer to stm_ref0 on odometer
+	connection MicroController on stop to stm_ref0 on stop
+	cycleDef cycle == 1
+}
+

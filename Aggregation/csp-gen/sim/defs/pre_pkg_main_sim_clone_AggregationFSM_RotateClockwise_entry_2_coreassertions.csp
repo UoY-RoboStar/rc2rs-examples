@@ -1,0 +1,36 @@
+
+--
+-- RoboSim generator version 3.1.0.202611032216
+-- Automatically generated on 30-11-2026 17:05:39
+--
+
+include "pre_pkg_main_sim_clone_AggregationFSM_RotateClockwise_entry_2.csp"
+include "core_timed_defs.csp"
+include "pre_pkg_main_sim_defs.csp"
+include "core_defs.csp"
+include "state_timed_defs.csp"
+include "robochart_defs.csp"
+include "../instantiations.csp"
+
+transparent wbisim
+channel r__
+-- generate pre_pkg_main_sim_OP_clone_AggregationFSM_RotateClockwise_entry_2
+P_pre_pkg_main_sim_OP_clone_AggregationFSM_RotateClockwise_entry_2 = let
+	id__ = 0
+	
+	param_n = 0
+	
+	
+	
+within
+	pre_pkg_main_sim::OP_clone_AggregationFSM_RotateClockwise_entry_2::O__(id__,
+				param_n)
+assert P_pre_pkg_main_sim_OP_clone_AggregationFSM_RotateClockwise_entry_2 :[deadlock-free]	
+assert P_pre_pkg_main_sim_OP_clone_AggregationFSM_RotateClockwise_entry_2;RUN({r__}) :[deadlock-free]
+assert P_pre_pkg_main_sim_OP_clone_AggregationFSM_RotateClockwise_entry_2 :[deterministic]
+assert P_pre_pkg_main_sim_OP_clone_AggregationFSM_RotateClockwise_entry_2 :[divergence-free]
+-- timed deadlock free
+assert prioritise(P_pre_pkg_main_sim_OP_clone_AggregationFSM_RotateClockwise_entry_2[[tock<-tock,tock<-tock']],<diff(Events,{tock',tock}),{tock}>)\{tock} :[divergence free [FD]]
+
+-- timelock free
+assert RUN({tock}) ||| CHAOS(diff(Events,{|tock|})) [F= P_pre_pkg_main_sim_OP_clone_AggregationFSM_RotateClockwise_entry_2

@@ -1,0 +1,34 @@
+
+--
+-- RoboSim generator version 3.1.0.202611032216
+-- Automatically generated on 30-11-2026 17:06:58
+--
+
+include "main_clone_clone_clone_AggregationFSM_RotateClockwise_entry_2_normal_RotateClockwise_S_entry_entry_3_normal_RotateClockwise_S_entry_i_t_op_i_j_2_3_8.csp"
+include "core_timed_defs.csp"
+include "core_defs.csp"
+include "main_defs.csp"
+include "state_timed_defs.csp"
+include "robochart_defs.csp"
+include "../instantiations.csp"
+
+transparent wbisim
+channel r__
+-- generate main_OP_clone_clone_clone_AggregationFSM_RotateClockwise_entry_2_normal_RotateClockwise_S_entry_entry_3_normal_RotateClockwise_S_entry_i_t_op_i_j_2_3_8
+P_main_OP_clone_clone_clone_AggregationFSM_RotateClockwise_entry_2_normal_RotateClockwise_S_entry_entry_3_normal_RotateClockwise_S_entry_i_t_op_i_j_2_3_8 = let
+	id__ = 0
+	
+	
+	
+	
+within
+	main::OP_clone_clone_clone_AggregationFSM_RotateClockwise_entry_2_normal_RotateClockwise_S_entry_entry_3_normal_RotateClockwise_S_entry_i_t_op_i_j_2_3_8::O__(id__)
+assert P_main_OP_clone_clone_clone_AggregationFSM_RotateClockwise_entry_2_normal_RotateClockwise_S_entry_entry_3_normal_RotateClockwise_S_entry_i_t_op_i_j_2_3_8 :[deadlock-free]	
+assert P_main_OP_clone_clone_clone_AggregationFSM_RotateClockwise_entry_2_normal_RotateClockwise_S_entry_entry_3_normal_RotateClockwise_S_entry_i_t_op_i_j_2_3_8;RUN({r__}) :[deadlock-free]
+assert P_main_OP_clone_clone_clone_AggregationFSM_RotateClockwise_entry_2_normal_RotateClockwise_S_entry_entry_3_normal_RotateClockwise_S_entry_i_t_op_i_j_2_3_8 :[deterministic]
+assert P_main_OP_clone_clone_clone_AggregationFSM_RotateClockwise_entry_2_normal_RotateClockwise_S_entry_entry_3_normal_RotateClockwise_S_entry_i_t_op_i_j_2_3_8 :[divergence-free]
+-- timed deadlock free
+assert prioritise(P_main_OP_clone_clone_clone_AggregationFSM_RotateClockwise_entry_2_normal_RotateClockwise_S_entry_entry_3_normal_RotateClockwise_S_entry_i_t_op_i_j_2_3_8[[tock<-tock,tock<-tock']],<diff(Events,{tock',tock}),{tock}>)\{tock} :[divergence free [FD]]
+
+-- timelock free
+assert RUN({tock}) ||| CHAOS(diff(Events,{|tock|})) [F= P_main_OP_clone_clone_clone_AggregationFSM_RotateClockwise_entry_2_normal_RotateClockwise_S_entry_entry_3_normal_RotateClockwise_S_entry_i_t_op_i_j_2_3_8

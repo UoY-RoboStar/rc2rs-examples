@@ -1,0 +1,38 @@
+
+--
+-- RoboSim generator version 3.1.0.202611032216
+-- Automatically generated on 30-11-2026 17:06:58
+--
+
+include "core_timed_defs.csp"
+include "core_defs.csp"
+include "main_defs.csp"
+include "main_clone_AggregationFSM_MoveClockwise_entry_1.csp"
+include "state_timed_defs.csp"
+include "robochart_defs.csp"
+include "../instantiations.csp"
+
+transparent wbisim
+channel r__
+-- generate main_OP_clone_AggregationFSM_MoveClockwise_entry_1
+P_main_OP_clone_AggregationFSM_MoveClockwise_entry_1 = let
+	id__ = 0
+	
+	param_n = 0
+	param_j = 0
+	
+	
+	
+within
+	main::OP_clone_AggregationFSM_MoveClockwise_entry_1::O__(id__,
+				param_n,
+				param_j)
+assert P_main_OP_clone_AggregationFSM_MoveClockwise_entry_1 :[deadlock-free]	
+assert P_main_OP_clone_AggregationFSM_MoveClockwise_entry_1;RUN({r__}) :[deadlock-free]
+assert P_main_OP_clone_AggregationFSM_MoveClockwise_entry_1 :[deterministic]
+assert P_main_OP_clone_AggregationFSM_MoveClockwise_entry_1 :[divergence-free]
+-- timed deadlock free
+assert prioritise(P_main_OP_clone_AggregationFSM_MoveClockwise_entry_1[[tock<-tock,tock<-tock']],<diff(Events,{tock',tock}),{tock}>)\{tock} :[divergence free [FD]]
+
+-- timelock free
+assert RUN({tock}) ||| CHAOS(diff(Events,{|tock|})) [F= P_main_OP_clone_AggregationFSM_MoveClockwise_entry_1

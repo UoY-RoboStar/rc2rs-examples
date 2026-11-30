@@ -1,0 +1,36 @@
+
+--
+-- RoboSim generator version 3.1.0.202610231845
+-- Automatically generated on 10-11-2026 09:53:48
+--
+
+include "core_timed_defs.csp"
+include "pre_pkg_main_sim_defs.csp"
+include "core_defs.csp"
+include "state_timed_defs.csp"
+include "pre_pkg_main_sim_clone_normal_FinderM_Off_t1_op.csp"
+include "robochart_defs.csp"
+include "../instantiations.csp"
+
+transparent wbisim
+channel r__
+-- generate pre_pkg_main_sim_OP_clone_normal_FinderM_Off_t1_op
+P_pre_pkg_main_sim_OP_clone_normal_FinderM_Off_t1_op = let
+	id__ = 0
+	
+	
+	const_pre_pkg_main_sim_clone_normal_FinderM_Off_t1_op_TOP = 1
+	
+	
+within
+	pre_pkg_main_sim::OP_clone_normal_FinderM_Off_t1_op::O__(id__,
+			    const_pre_pkg_main_sim_clone_normal_FinderM_Off_t1_op_TOP)
+assert P_pre_pkg_main_sim_OP_clone_normal_FinderM_Off_t1_op :[deadlock-free]	
+assert P_pre_pkg_main_sim_OP_clone_normal_FinderM_Off_t1_op;RUN({r__}) :[deadlock-free]
+assert P_pre_pkg_main_sim_OP_clone_normal_FinderM_Off_t1_op :[deterministic]
+assert P_pre_pkg_main_sim_OP_clone_normal_FinderM_Off_t1_op :[divergence-free]
+-- timed deadlock free
+assert prioritise(P_pre_pkg_main_sim_OP_clone_normal_FinderM_Off_t1_op[[tock<-tock,tock<-tock']],<diff(Events,{tock',tock}),{tock}>)\{tock} :[divergence free [FD]]
+
+-- timelock free
+assert RUN({tock}) ||| CHAOS(diff(Events,{|tock|})) [F= P_pre_pkg_main_sim_OP_clone_normal_FinderM_Off_t1_op

@@ -1,7 +1,7 @@
 
 --
 -- RoboSim generator version 3.1.0.202611032216
--- Automatically generated on 30-11-2026 17:48:48
+-- Automatically generated on 30-11-2026 18:04:51
 --
 
 module pre_pkg_MovementPkg_sim_Movement
@@ -50,19 +50,19 @@ exports
 	-- Declaring state machine events
 	
 	-- Declaring call and ret events for undefined operations
-	channel clone_normal_Movement_TryingAgain_t11_opCall
-	channel clone_normal_Movement_Going_t6_opCall
+	channel clone_normal_Movement_Exploring_t21_opCall
+	channel stopOpCall
 	channel clone_normal_Movement_Exploring_entryCall
-	channel clone_normal_Movement_AvoidingAgain_t13_opCall
+	channel moveTowardsCall: core_real
+	channel clone_normal_Movement_Avoiding_entryCall
+	channel clone_normal_Movement_Going_t6_opCall
+	channel reverseCall
 	channel changeDirectionCall: pre_pkg_main_sim_Loc
 	channel clone_normal_Movement_Found_entryCall
-	channel clone_normal_Movement_AvoidingAgain_t12_opCall
-	channel reverseCall
-	channel clone_normal_Movement_Avoiding_entryCall
-	channel clone_normal_Movement_Exploring_t21_opCall
 	channel moveForwardCall
-	channel stopOpCall
-	channel moveTowardsCall: core_real
+	channel clone_normal_Movement_AvoidingAgain_t12_opCall
+	channel clone_normal_Movement_TryingAgain_t11_opCall
+	channel clone_normal_Movement_AvoidingAgain_t13_opCall
 	
 	enterSS = {|
 	i1::enter,
@@ -100,31 +100,43 @@ exports
 	localClockResets = {|clockReset.CLID_T|}
 	
 	
-	channel get_CLID_TryingAgain : core_clock_type 
-	channel get_CLID_GettingOut : core_clock_type 
-	channel get_CLID_j1 : core_clock_type 
 	channel get_CLID_T : core_clock_type 
 	channel get_CLID_Found : core_clock_type 
+	channel get_CLID_j1 : core_clock_type 
 	channel get_CLID_Going : core_clock_type 
-	channel get_CLID_Avoiding : core_clock_type 
-	channel get_CLID_Exploring : core_clock_type 
 	channel get_CLID_AvoidingAgain : core_clock_type 
+	channel get_CLID_TryingAgain : core_clock_type 
+	channel get_CLID_Avoiding : core_clock_type 
+	channel get_CLID_GettingOut : core_clock_type 
+	channel get_CLID_Exploring : core_clock_type 
 	--channel increment__
 	
-	CLID_TryingAgain_clock_type(id__,
+	CLID_T_clock_type(id__,
 			          const_pre_pkg_MovementPkg_sim_Movement_lv,
 			          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 			          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 			          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
 		let
 			max = (clock_type_max(Union({
-	{}
+	{},
+	({const_pre_pkg_MovementPkg_sim_Movement_evadeTime|evadeTime <- core_int}),
+	({const_pre_pkg_MovementPkg_sim_Movement_evadeTime|evadeTime <- core_int}),
+	({const_pre_pkg_MovementPkg_sim_Movement_evadeTime|evadeTime <- core_int}),
+	({const_pre_pkg_MovementPkg_sim_Movement_outPeriod|outPeriod <- core_int}),
+	({const_pre_pkg_MovementPkg_sim_Movement_outPeriod|outPeriod <- core_int}),
+	({const_pre_pkg_MovementPkg_sim_Movement_outPeriod|outPeriod <- core_int}),
+	({const_pre_pkg_MovementPkg_sim_Movement_evadeTime|evadeTime <- core_int}),
+	({const_pre_pkg_MovementPkg_sim_Movement_evadeTime|evadeTime <- core_int}),
+	({const_pre_pkg_MovementPkg_sim_Movement_evadeTime|evadeTime <- core_int}),
+	({const_pre_pkg_MovementPkg_sim_Movement_outPeriod|outPeriod <- core_int}),
+	({const_pre_pkg_MovementPkg_sim_Movement_outPeriod|outPeriod <- core_int}),
+	({const_pre_pkg_MovementPkg_sim_Movement_outPeriod|outPeriod <- core_int})
 	}))+1)
 		ctype = {0..max}
 	within
 		if member(max,core_clock_type) then ctype else error("core_clock_type is not wide enough")
 	
-	CLID_GettingOut_clock_type(id__,
+	CLID_Found_clock_type(id__,
 			          const_pre_pkg_MovementPkg_sim_Movement_lv,
 			          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 			          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
@@ -150,65 +162,7 @@ exports
 	within
 		if member(max,core_clock_type) then ctype else error("core_clock_type is not wide enough")
 	
-	CLID_T_clock_type(id__,
-			          const_pre_pkg_MovementPkg_sim_Movement_lv,
-			          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-			          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-			          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
-		let
-			max = (clock_type_max(Union({
-	{},
-	({const_pre_pkg_MovementPkg_sim_Movement_evadeTime|evadeTime <- core_int}),
-	({const_pre_pkg_MovementPkg_sim_Movement_evadeTime|evadeTime <- core_int}),
-	({const_pre_pkg_MovementPkg_sim_Movement_evadeTime|evadeTime <- core_int}),
-	({const_pre_pkg_MovementPkg_sim_Movement_outPeriod|outPeriod <- core_int}),
-	({const_pre_pkg_MovementPkg_sim_Movement_outPeriod|outPeriod <- core_int}),
-	({const_pre_pkg_MovementPkg_sim_Movement_outPeriod|outPeriod <- core_int})
-	}))+1)
-		ctype = {0..max}
-	within
-		if member(max,core_clock_type) then ctype else error("core_clock_type is not wide enough")
-	
-	CLID_Found_clock_type(id__,
-			          const_pre_pkg_MovementPkg_sim_Movement_lv,
-			          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-			          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-			          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
-		let
-			max = (clock_type_max(Union({
-	{}
-	}))+1)
-		ctype = {0..max}
-	within
-		if member(max,core_clock_type) then ctype else error("core_clock_type is not wide enough")
-	
 	CLID_Going_clock_type(id__,
-			          const_pre_pkg_MovementPkg_sim_Movement_lv,
-			          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-			          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-			          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
-		let
-			max = (clock_type_max(Union({
-	{}
-	}))+1)
-		ctype = {0..max}
-	within
-		if member(max,core_clock_type) then ctype else error("core_clock_type is not wide enough")
-	
-	CLID_Avoiding_clock_type(id__,
-			          const_pre_pkg_MovementPkg_sim_Movement_lv,
-			          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-			          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-			          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
-		let
-			max = (clock_type_max(Union({
-	{}
-	}))+1)
-		ctype = {0..max}
-	within
-		if member(max,core_clock_type) then ctype else error("core_clock_type is not wide enough")
-	
-	CLID_Exploring_clock_type(id__,
 			          const_pre_pkg_MovementPkg_sim_Movement_lv,
 			          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 			          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
@@ -234,6 +188,58 @@ exports
 	within
 		if member(max,core_clock_type) then ctype else error("core_clock_type is not wide enough")
 	
+	CLID_TryingAgain_clock_type(id__,
+			          const_pre_pkg_MovementPkg_sim_Movement_lv,
+			          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+			          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+			          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
+		let
+			max = (clock_type_max(Union({
+	{}
+	}))+1)
+		ctype = {0..max}
+	within
+		if member(max,core_clock_type) then ctype else error("core_clock_type is not wide enough")
+	
+	CLID_Avoiding_clock_type(id__,
+			          const_pre_pkg_MovementPkg_sim_Movement_lv,
+			          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+			          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+			          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
+		let
+			max = (clock_type_max(Union({
+	{}
+	}))+1)
+		ctype = {0..max}
+	within
+		if member(max,core_clock_type) then ctype else error("core_clock_type is not wide enough")
+	
+	CLID_GettingOut_clock_type(id__,
+			          const_pre_pkg_MovementPkg_sim_Movement_lv,
+			          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+			          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+			          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
+		let
+			max = (clock_type_max(Union({
+	{}
+	}))+1)
+		ctype = {0..max}
+	within
+		if member(max,core_clock_type) then ctype else error("core_clock_type is not wide enough")
+	
+	CLID_Exploring_clock_type(id__,
+			          const_pre_pkg_MovementPkg_sim_Movement_lv,
+			          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+			          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+			          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
+		let
+			max = (clock_type_max(Union({
+	{}
+	}))+1)
+		ctype = {0..max}
+	within
+		if member(max,core_clock_type) then ctype else error("core_clock_type is not wide enough")
+	
 	
 	
 	-- RoboSim-specific declarations
@@ -244,32 +250,32 @@ exports
 	-- declaring registerRead/Write datatypes
 	datatype RegisterDataInput = i_resume.Bool
 		| i_obstacle.Bool.pre_pkg_main_sim_Loc
-		| i_odometer.Bool.core_real
 		| i_turn.Bool.core_real
+		| i_odometer.Bool.core_real
 		| i_stop.Bool
 	
 	
-	datatype RegisterDataOutput = o_stopOp
-		| o_flag
-		| o_moveForward
-		| o_reverse
+	datatype RegisterDataOutput = o_reverse
+		| o_stopOp
 		| o_moveTowards.core_real
+		| o_moveForward
 		| o_changeDirection.pre_pkg_main_sim_Loc
+		| o_flag
 	
 	
 	nametype RegisterOutputs = {|
-	o_stopOp,
-	o_flag,
-	o_moveForward,
 	o_reverse,
+	o_stopOp,
 	o_moveTowards,
-	o_changeDirection|}
+	o_moveForward,
+	o_changeDirection,
+	o_flag|}
 		
 	nametype RegisterInputs = {|
 	i_resume,
 	i_obstacle,
-	i_odometer,
 	i_turn,
+	i_odometer,
 	i_stop|}
 	
 	channel registerRead 	: RegisterDataInput
@@ -286,19 +292,19 @@ exports
 	sem__events = {|endexec,terminate
 				,registerRead
 				,registerWrite
-	,	clone_normal_Movement_TryingAgain_t11_opCall,
-		clone_normal_Movement_Going_t6_opCall,
+	,	clone_normal_Movement_Exploring_t21_opCall,
+		stopOpCall,
 		clone_normal_Movement_Exploring_entryCall,
-		clone_normal_Movement_AvoidingAgain_t13_opCall,
+		moveTowardsCall,
+		clone_normal_Movement_Avoiding_entryCall,
+		clone_normal_Movement_Going_t6_opCall,
+		reverseCall,
 		changeDirectionCall,
 		clone_normal_Movement_Found_entryCall,
-		clone_normal_Movement_AvoidingAgain_t12_opCall,
-		reverseCall,
-		clone_normal_Movement_Avoiding_entryCall,
-		clone_normal_Movement_Exploring_t21_opCall,
 		moveForwardCall,
-		stopOpCall,
-		moveTowardsCall
+		clone_normal_Movement_AvoidingAgain_t12_opCall,
+		clone_normal_Movement_TryingAgain_t11_opCall,
+		clone_normal_Movement_AvoidingAgain_t13_opCall
 		|}
 
 		-- Nodes --
@@ -588,22 +594,22 @@ exports
 						 				 [[i::interrupt <- x__ | x__ <- {|internal__.NID_i|}]]
 						 				 )
 						 				  [[ share__ <- x__ | x__ <- {| share__ |} ]] 
-						 				  [[set_obstacleF <- setL_obstacleF,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_resumeF <- setL_resumeF]]
+						 				  [[set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF]]
 						 				 )
 						 				 [| union(union(union(flowevts,transSync),{|terminate,endexec,startexec|}),{|share__
-						 				 			,setL_obstacleF
 						 				 			,setL_turnF
-						 				 			,setL_stopF
+						 				 			,setL_obstacleF
 						 				 			,setL_resumeF
+						 				 			,setL_stopF
 						 				|}) |]
 						 				 ((i::enter -> Transitions(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_lv,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-						 				  [[ share__ <- x__ | x__ <- {| share__,setL_obstacleF,setL_turnF,setL_stopF,setL_resumeF |} ]]
+						 				  [[ share__ <- x__ | x__ <- {| share__,setL_turnF,setL_obstacleF,setL_resumeF,setL_stopF |} ]]
 						 				 )
-						 				)[[setL_obstacleF <- set_obstacleF,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_resumeF <- set_resumeF]]
+						 				)[[setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF]]
 						 				)
 						 			)
 						 			 \ hideSet)
@@ -620,37 +626,37 @@ exports
 						 	)\{|get_CLID_EmptyCycle|}
 						 )
 						 ))
-						  [[ share__ <- x__ | x__ <- {| share__,setR_d1,setR_obstacleF,clockResetR.CLID_T,setR_a,setR_turnF,setR_stopF,setR_d0,setR_resumeF,setR_odometerF,setR_l |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,clockReset.CLID_T <- clockResetL.CLID_T,set_a <- setL_a,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF,set_odometerF <- setL_odometerF,set_l <- setL_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetR.CLID_T,setR_d1,setR_turnF,setR_obstacleF,setR_l,setR_resumeF,setR_stopF,setR_a,setR_d0,setR_odometerF |} ]] 
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_d1 <- setL_d1,set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_l <- setL_l,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_a <- setL_a,set_d0 <- setL_d0,set_odometerF <- setL_odometerF]]
 						 )
 						 [| union(union(enteredSS,{| interrupt, terminate |}),{|share__
-						 			,setL_d1
-						 			,setL_obstacleF
 						 			,clockResetL.CLID_T
-						 			,setL_a
+						 			,setL_d1
 						 			,setL_turnF
-						 			,setL_stopF
-						 			,setL_d0
-						 			,setL_resumeF
-						 			,setL_odometerF
+						 			,setL_obstacleF
 						 			,setL_l
-						 			,setR_d1
-						 			 			,setR_obstacleF
-						 			 			,clockResetR.CLID_T
-						 			 			,setR_a
+						 			,setL_resumeF
+						 			,setL_stopF
+						 			,setL_a
+						 			,setL_d0
+						 			,setL_odometerF
+						 			,clockResetR.CLID_T
+						 			 			,setR_d1
 						 			 			,setR_turnF
-						 			 			,setR_stopF
-						 			 			,setR_d0
-						 			 			,setR_resumeF
-						 			 			,setR_odometerF
+						 			 			,setR_obstacleF
 						 			 			,setR_l
+						 			 			,setR_resumeF
+						 			 			,setR_stopF
+						 			 			,setR_a
+						 			 			,setR_d0
+						 			 			,setR_odometerF
 						 			|}) |]
 						 ((During)
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,clockResetL.CLID_T,setL_a,setL_turnF,setL_stopF,setL_d0,setL_resumeF,setL_odometerF,setL_l |} ]]
-						  [[set_d1 <- setR_d1,set_obstacleF <- setR_obstacleF,clockReset.CLID_T <- clockResetR.CLID_T,set_a <- setR_a,set_turnF <- setR_turnF,set_stopF <- setR_stopF,set_d0 <- setR_d0,set_resumeF <- setR_resumeF,set_odometerF <- setR_odometerF,set_l <- setR_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_d1,setL_turnF,setL_obstacleF,setL_l,setL_resumeF,setL_stopF,setL_a,setL_d0,setL_odometerF |} ]]
+						  [[clockReset.CLID_T <- clockResetR.CLID_T,set_d1 <- setR_d1,set_turnF <- setR_turnF,set_obstacleF <- setR_obstacleF,set_l <- setR_l,set_resumeF <- setR_resumeF,set_stopF <- setR_stopF,set_a <- setR_a,set_d0 <- setR_d0,set_odometerF <- setR_odometerF]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,clockResetL.CLID_T <- clockReset.CLID_T,setL_a <- set_a,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF,setL_odometerF <- set_odometerF,setL_l <- set_l]]
-						 [[setR_d1 <- set_d1,setR_obstacleF <- set_obstacleF,clockResetR.CLID_T <- clockReset.CLID_T,setR_a <- set_a,setR_turnF <- set_turnF,setR_stopF <- set_stopF,setR_d0 <- set_d0,setR_resumeF <- set_resumeF,setR_odometerF <- set_odometerF,setR_l <- set_l]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_d1 <- set_d1,setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_l <- set_l,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_a <- set_a,setL_d0 <- set_d0,setL_odometerF <- set_odometerF]]
+						 [[clockResetR.CLID_T <- clockReset.CLID_T,setR_d1 <- set_d1,setR_turnF <- set_turnF,setR_obstacleF <- set_obstacleF,setR_l <- set_l,setR_resumeF <- set_resumeF,setR_stopF <- set_stopF,setR_a <- set_a,setR_d0 <- set_d0,setR_odometerF <- set_odometerF]]
 						)\union(enteredSS,{terminate}) 
 					)
 					During 		= share__choice(([] e__ : enteredSS @ e__ -> SKIP))
@@ -719,22 +725,22 @@ exports
 						 				 [[i::interrupt <- x__ | x__ <- {|internal__.NID_i|}]]
 						 				 )
 						 				  [[ share__ <- x__ | x__ <- {| share__ |} ]] 
-						 				  [[set_obstacleF <- setL_obstacleF,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_resumeF <- setL_resumeF]]
+						 				  [[set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF]]
 						 				 )
 						 				 [| union(union(union(flowevts,transSync),{|terminate,endexec,startexec|}),{|share__
-						 				 			,setL_obstacleF
 						 				 			,setL_turnF
-						 				 			,setL_stopF
+						 				 			,setL_obstacleF
 						 				 			,setL_resumeF
+						 				 			,setL_stopF
 						 				|}) |]
 						 				 ((i::enter -> Transitions(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_lv,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-						 				  [[ share__ <- x__ | x__ <- {| share__,setL_obstacleF,setL_turnF,setL_stopF,setL_resumeF |} ]]
+						 				  [[ share__ <- x__ | x__ <- {| share__,setL_turnF,setL_obstacleF,setL_resumeF,setL_stopF |} ]]
 						 				 )
-						 				)[[setL_obstacleF <- set_obstacleF,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_resumeF <- set_resumeF]]
+						 				)[[setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF]]
 						 				)
 						 			)
 						 			 \ hideSet)
@@ -751,37 +757,37 @@ exports
 						 	)\{|get_CLID_EmptyCycle|}
 						 )
 						 ))
-						  [[ share__ <- x__ | x__ <- {| share__,setR_d1,setR_obstacleF,clockResetR.CLID_T,setR_a,setR_turnF,setR_stopF,setR_d0,setR_resumeF,setR_odometerF,setR_l |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,clockReset.CLID_T <- clockResetL.CLID_T,set_a <- setL_a,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF,set_odometerF <- setL_odometerF,set_l <- setL_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetR.CLID_T,setR_d1,setR_turnF,setR_obstacleF,setR_l,setR_resumeF,setR_stopF,setR_a,setR_d0,setR_odometerF |} ]] 
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_d1 <- setL_d1,set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_l <- setL_l,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_a <- setL_a,set_d0 <- setL_d0,set_odometerF <- setL_odometerF]]
 						 )
 						 [| union(union(enteredSS,{| interrupt, terminate |}),{|share__
-						 			,setL_d1
-						 			,setL_obstacleF
 						 			,clockResetL.CLID_T
-						 			,setL_a
+						 			,setL_d1
 						 			,setL_turnF
-						 			,setL_stopF
-						 			,setL_d0
-						 			,setL_resumeF
-						 			,setL_odometerF
+						 			,setL_obstacleF
 						 			,setL_l
-						 			,setR_d1
-						 			 			,setR_obstacleF
-						 			 			,clockResetR.CLID_T
-						 			 			,setR_a
+						 			,setL_resumeF
+						 			,setL_stopF
+						 			,setL_a
+						 			,setL_d0
+						 			,setL_odometerF
+						 			,clockResetR.CLID_T
+						 			 			,setR_d1
 						 			 			,setR_turnF
-						 			 			,setR_stopF
-						 			 			,setR_d0
-						 			 			,setR_resumeF
-						 			 			,setR_odometerF
+						 			 			,setR_obstacleF
 						 			 			,setR_l
+						 			 			,setR_resumeF
+						 			 			,setR_stopF
+						 			 			,setR_a
+						 			 			,setR_d0
+						 			 			,setR_odometerF
 						 			|}) |]
 						 ((During)
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,clockResetL.CLID_T,setL_a,setL_turnF,setL_stopF,setL_d0,setL_resumeF,setL_odometerF,setL_l |} ]]
-						  [[set_d1 <- setR_d1,set_obstacleF <- setR_obstacleF,clockReset.CLID_T <- clockResetR.CLID_T,set_a <- setR_a,set_turnF <- setR_turnF,set_stopF <- setR_stopF,set_d0 <- setR_d0,set_resumeF <- setR_resumeF,set_odometerF <- setR_odometerF,set_l <- setR_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_d1,setL_turnF,setL_obstacleF,setL_l,setL_resumeF,setL_stopF,setL_a,setL_d0,setL_odometerF |} ]]
+						  [[clockReset.CLID_T <- clockResetR.CLID_T,set_d1 <- setR_d1,set_turnF <- setR_turnF,set_obstacleF <- setR_obstacleF,set_l <- setR_l,set_resumeF <- setR_resumeF,set_stopF <- setR_stopF,set_a <- setR_a,set_d0 <- setR_d0,set_odometerF <- setR_odometerF]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,clockResetL.CLID_T <- clockReset.CLID_T,setL_a <- set_a,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF,setL_odometerF <- set_odometerF,setL_l <- set_l]]
-						 [[setR_d1 <- set_d1,setR_obstacleF <- set_obstacleF,clockResetR.CLID_T <- clockReset.CLID_T,setR_a <- set_a,setR_turnF <- set_turnF,setR_stopF <- set_stopF,setR_d0 <- set_d0,setR_resumeF <- set_resumeF,setR_odometerF <- set_odometerF,setR_l <- set_l]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_d1 <- set_d1,setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_l <- set_l,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_a <- set_a,setL_d0 <- set_d0,setL_odometerF <- set_odometerF]]
+						 [[clockResetR.CLID_T <- clockReset.CLID_T,setR_d1 <- set_d1,setR_turnF <- set_turnF,setR_obstacleF <- set_obstacleF,setR_l <- set_l,setR_resumeF <- set_resumeF,setR_stopF <- set_stopF,setR_a <- set_a,setR_d0 <- set_d0,setR_odometerF <- set_odometerF]]
 						)\{terminate} 
 					)
 					During 		= share__choice(([] e__ : enteredSS @ e__ -> SKIP))
@@ -794,7 +800,7 @@ exports
 						    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = ((let
-					Trans = share__choice(get_stop?stop -> get_obstacleF?obstacleF -> get_turnF?turnF -> get_stopF?stopF -> get_resumeF?resumeF -> get_resume?resume -> get_obstacle?obstacle -> get_turn?turn -> TimeOut_1(
+					Trans = share__choice(get_turnF?turnF -> get_obstacleF?obstacleF -> get_turn?turn -> get_resumeF?resumeF -> get_obstacle?obstacle -> get_stopF?stopF -> get_resume?resume -> get_stop?stop -> TimeOut_1(
 						 (share__ -> SKIP
 						 [] dbisim((true)&(internal__!NID_i -> SKIP ;  ((((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; EmptyCycle::enter -> SKIP))))
 						 [] dbisim(((not (((((((((true and (((member(resume,{true}) and resumeF))))) or ((true and (((member(obstacle,{true.l | l <- pre_pkg_main_sim_Loc}) and obstacleF))))))) or ((true and (((member(stop,{true}) and stopF))))))) or ((true and (((member(turn,{true.a | a <- core_real}) and turnF))))))))))&(internal__!NID_EmptyCycle -> SKIP ; get_obstacle?b__?x__ -> set_l!x__ -> SKIP;
@@ -1140,37 +1146,37 @@ exports
 						 	)\{|get_CLID_EmptyCycle|}
 						 )
 						 ))
-						  [[ share__ <- x__ | x__ <- {| share__,setR_d1,setR_obstacleF,clockResetR.CLID_T,setR_a,setR_turnF,setR_stopF,setR_d0,setR_resumeF,setR_odometerF,setR_l |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,clockReset.CLID_T <- clockResetL.CLID_T,set_a <- setL_a,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF,set_odometerF <- setL_odometerF,set_l <- setL_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetR.CLID_T,setR_d1,setR_turnF,setR_obstacleF,setR_l,setR_resumeF,setR_stopF,setR_a,setR_d0,setR_odometerF |} ]] 
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_d1 <- setL_d1,set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_l <- setL_l,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_a <- setL_a,set_d0 <- setL_d0,set_odometerF <- setL_odometerF]]
 						 )
 						 [| union(union(enteredSS,{| interrupt, terminate |}),{|share__
-						 			,setL_d1
-						 			,setL_obstacleF
 						 			,clockResetL.CLID_T
-						 			,setL_a
+						 			,setL_d1
 						 			,setL_turnF
-						 			,setL_stopF
-						 			,setL_d0
-						 			,setL_resumeF
-						 			,setL_odometerF
+						 			,setL_obstacleF
 						 			,setL_l
-						 			,setR_d1
-						 			 			,setR_obstacleF
-						 			 			,clockResetR.CLID_T
-						 			 			,setR_a
+						 			,setL_resumeF
+						 			,setL_stopF
+						 			,setL_a
+						 			,setL_d0
+						 			,setL_odometerF
+						 			,clockResetR.CLID_T
+						 			 			,setR_d1
 						 			 			,setR_turnF
-						 			 			,setR_stopF
-						 			 			,setR_d0
-						 			 			,setR_resumeF
-						 			 			,setR_odometerF
+						 			 			,setR_obstacleF
 						 			 			,setR_l
+						 			 			,setR_resumeF
+						 			 			,setR_stopF
+						 			 			,setR_a
+						 			 			,setR_d0
+						 			 			,setR_odometerF
 						 			|}) |]
 						 ((During)
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,clockResetL.CLID_T,setL_a,setL_turnF,setL_stopF,setL_d0,setL_resumeF,setL_odometerF,setL_l |} ]]
-						  [[set_d1 <- setR_d1,set_obstacleF <- setR_obstacleF,clockReset.CLID_T <- clockResetR.CLID_T,set_a <- setR_a,set_turnF <- setR_turnF,set_stopF <- setR_stopF,set_d0 <- setR_d0,set_resumeF <- setR_resumeF,set_odometerF <- setR_odometerF,set_l <- setR_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_d1,setL_turnF,setL_obstacleF,setL_l,setL_resumeF,setL_stopF,setL_a,setL_d0,setL_odometerF |} ]]
+						  [[clockReset.CLID_T <- clockResetR.CLID_T,set_d1 <- setR_d1,set_turnF <- setR_turnF,set_obstacleF <- setR_obstacleF,set_l <- setR_l,set_resumeF <- setR_resumeF,set_stopF <- setR_stopF,set_a <- setR_a,set_d0 <- setR_d0,set_odometerF <- setR_odometerF]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,clockResetL.CLID_T <- clockReset.CLID_T,setL_a <- set_a,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF,setL_odometerF <- set_odometerF,setL_l <- set_l]]
-						 [[setR_d1 <- set_d1,setR_obstacleF <- set_obstacleF,clockResetR.CLID_T <- clockReset.CLID_T,setR_a <- set_a,setR_turnF <- set_turnF,setR_stopF <- set_stopF,setR_d0 <- set_d0,setR_resumeF <- set_resumeF,setR_odometerF <- set_odometerF,setR_l <- set_l]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_d1 <- set_d1,setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_l <- set_l,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_a <- set_a,setL_d0 <- set_d0,setL_odometerF <- set_odometerF]]
+						 [[clockResetR.CLID_T <- clockReset.CLID_T,setR_d1 <- set_d1,setR_turnF <- set_turnF,setR_obstacleF <- set_obstacleF,setR_l <- set_l,setR_resumeF <- set_resumeF,setR_stopF <- set_stopF,setR_a <- set_a,setR_d0 <- set_d0,setR_odometerF <- set_odometerF]]
 						)\union(enteredSS,{terminate}) 
 					)
 					During 		= share__choice(([] e__ : enteredSS @ e__ -> SKIP))
@@ -1266,37 +1272,37 @@ exports
 						 	)\{|get_CLID_EmptyCycle|}
 						 )
 						 ))
-						  [[ share__ <- x__ | x__ <- {| share__,setR_d1,setR_obstacleF,clockResetR.CLID_T,setR_a,setR_turnF,setR_stopF,setR_d0,setR_resumeF,setR_odometerF,setR_l |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,clockReset.CLID_T <- clockResetL.CLID_T,set_a <- setL_a,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF,set_odometerF <- setL_odometerF,set_l <- setL_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetR.CLID_T,setR_d1,setR_turnF,setR_obstacleF,setR_l,setR_resumeF,setR_stopF,setR_a,setR_d0,setR_odometerF |} ]] 
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_d1 <- setL_d1,set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_l <- setL_l,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_a <- setL_a,set_d0 <- setL_d0,set_odometerF <- setL_odometerF]]
 						 )
 						 [| union(union(enteredSS,{| interrupt, terminate |}),{|share__
-						 			,setL_d1
-						 			,setL_obstacleF
 						 			,clockResetL.CLID_T
-						 			,setL_a
+						 			,setL_d1
 						 			,setL_turnF
-						 			,setL_stopF
-						 			,setL_d0
-						 			,setL_resumeF
-						 			,setL_odometerF
+						 			,setL_obstacleF
 						 			,setL_l
-						 			,setR_d1
-						 			 			,setR_obstacleF
-						 			 			,clockResetR.CLID_T
-						 			 			,setR_a
+						 			,setL_resumeF
+						 			,setL_stopF
+						 			,setL_a
+						 			,setL_d0
+						 			,setL_odometerF
+						 			,clockResetR.CLID_T
+						 			 			,setR_d1
 						 			 			,setR_turnF
-						 			 			,setR_stopF
-						 			 			,setR_d0
-						 			 			,setR_resumeF
-						 			 			,setR_odometerF
+						 			 			,setR_obstacleF
 						 			 			,setR_l
+						 			 			,setR_resumeF
+						 			 			,setR_stopF
+						 			 			,setR_a
+						 			 			,setR_d0
+						 			 			,setR_odometerF
 						 			|}) |]
 						 ((During)
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,clockResetL.CLID_T,setL_a,setL_turnF,setL_stopF,setL_d0,setL_resumeF,setL_odometerF,setL_l |} ]]
-						  [[set_d1 <- setR_d1,set_obstacleF <- setR_obstacleF,clockReset.CLID_T <- clockResetR.CLID_T,set_a <- setR_a,set_turnF <- setR_turnF,set_stopF <- setR_stopF,set_d0 <- setR_d0,set_resumeF <- setR_resumeF,set_odometerF <- setR_odometerF,set_l <- setR_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_d1,setL_turnF,setL_obstacleF,setL_l,setL_resumeF,setL_stopF,setL_a,setL_d0,setL_odometerF |} ]]
+						  [[clockReset.CLID_T <- clockResetR.CLID_T,set_d1 <- setR_d1,set_turnF <- setR_turnF,set_obstacleF <- setR_obstacleF,set_l <- setR_l,set_resumeF <- setR_resumeF,set_stopF <- setR_stopF,set_a <- setR_a,set_d0 <- setR_d0,set_odometerF <- setR_odometerF]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,clockResetL.CLID_T <- clockReset.CLID_T,setL_a <- set_a,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF,setL_odometerF <- set_odometerF,setL_l <- set_l]]
-						 [[setR_d1 <- set_d1,setR_obstacleF <- set_obstacleF,clockResetR.CLID_T <- clockReset.CLID_T,setR_a <- set_a,setR_turnF <- set_turnF,setR_stopF <- set_stopF,setR_d0 <- set_d0,setR_resumeF <- set_resumeF,setR_odometerF <- set_odometerF,setR_l <- set_l]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_d1 <- set_d1,setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_l <- set_l,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_a <- set_a,setL_d0 <- set_d0,setL_odometerF <- set_odometerF]]
+						 [[clockResetR.CLID_T <- clockReset.CLID_T,setR_d1 <- set_d1,setR_turnF <- set_turnF,setR_obstacleF <- set_obstacleF,setR_l <- set_l,setR_resumeF <- set_resumeF,setR_stopF <- set_stopF,setR_a <- set_a,setR_d0 <- set_d0,setR_odometerF <- set_odometerF]]
 						)\{terminate} 
 					)
 					During 		= share__choice(([] e__ : enteredSS @ e__ -> SKIP))
@@ -1625,11 +1631,11 @@ exports
 						 				 [[i::interrupt <- x__ | x__ <- {|internal__.NID_i|}]]
 						 				 )
 						 				  [[ share__ <- x__ | x__ <- {| share__ |} ]] 
-						 				  [[set_obstacleF <- setL_obstacleF,set_turnF <- setL_turnF,set_stopF <- setL_stopF]]
+						 				  [[set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_stopF <- setL_stopF]]
 						 				 )
 						 				 [| union(union(union(flowevts,transSync),{|terminate,endexec,startexec|}),{|share__
-						 				 			,setL_obstacleF
 						 				 			,setL_turnF
+						 				 			,setL_obstacleF
 						 				 			,setL_stopF
 						 				|}) |]
 						 				 ((i::enter -> Transitions(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
@@ -1637,9 +1643,9 @@ exports
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-						 				  [[ share__ <- x__ | x__ <- {| share__,setL_obstacleF,setL_turnF,setL_stopF |} ]]
+						 				  [[ share__ <- x__ | x__ <- {| share__,setL_turnF,setL_obstacleF,setL_stopF |} ]]
 						 				 )
-						 				)[[setL_obstacleF <- set_obstacleF,setL_turnF <- set_turnF,setL_stopF <- set_stopF]]
+						 				)[[setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_stopF <- set_stopF]]
 						 				)
 						 			)
 						 			 \ hideSet)
@@ -1656,37 +1662,37 @@ exports
 						 	)\{|get_CLID_EmptyCycle|}
 						 )
 						 ))
-						  [[ share__ <- x__ | x__ <- {| share__,setR_d1,setR_obstacleF,clockResetR.CLID_T,setR_a,setR_turnF,setR_stopF,setR_d0,setR_resumeF,setR_odometerF,setR_l |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,clockReset.CLID_T <- clockResetL.CLID_T,set_a <- setL_a,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF,set_odometerF <- setL_odometerF,set_l <- setL_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetR.CLID_T,setR_d1,setR_turnF,setR_obstacleF,setR_l,setR_resumeF,setR_stopF,setR_a,setR_d0,setR_odometerF |} ]] 
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_d1 <- setL_d1,set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_l <- setL_l,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_a <- setL_a,set_d0 <- setL_d0,set_odometerF <- setL_odometerF]]
 						 )
 						 [| union(union(enteredSS,{| interrupt, terminate |}),{|share__
-						 			,setL_d1
-						 			,setL_obstacleF
 						 			,clockResetL.CLID_T
-						 			,setL_a
+						 			,setL_d1
 						 			,setL_turnF
-						 			,setL_stopF
-						 			,setL_d0
-						 			,setL_resumeF
-						 			,setL_odometerF
+						 			,setL_obstacleF
 						 			,setL_l
-						 			,setR_d1
-						 			 			,setR_obstacleF
-						 			 			,clockResetR.CLID_T
-						 			 			,setR_a
+						 			,setL_resumeF
+						 			,setL_stopF
+						 			,setL_a
+						 			,setL_d0
+						 			,setL_odometerF
+						 			,clockResetR.CLID_T
+						 			 			,setR_d1
 						 			 			,setR_turnF
-						 			 			,setR_stopF
-						 			 			,setR_d0
-						 			 			,setR_resumeF
-						 			 			,setR_odometerF
+						 			 			,setR_obstacleF
 						 			 			,setR_l
+						 			 			,setR_resumeF
+						 			 			,setR_stopF
+						 			 			,setR_a
+						 			 			,setR_d0
+						 			 			,setR_odometerF
 						 			|}) |]
 						 ((During)
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,clockResetL.CLID_T,setL_a,setL_turnF,setL_stopF,setL_d0,setL_resumeF,setL_odometerF,setL_l |} ]]
-						  [[set_d1 <- setR_d1,set_obstacleF <- setR_obstacleF,clockReset.CLID_T <- clockResetR.CLID_T,set_a <- setR_a,set_turnF <- setR_turnF,set_stopF <- setR_stopF,set_d0 <- setR_d0,set_resumeF <- setR_resumeF,set_odometerF <- setR_odometerF,set_l <- setR_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_d1,setL_turnF,setL_obstacleF,setL_l,setL_resumeF,setL_stopF,setL_a,setL_d0,setL_odometerF |} ]]
+						  [[clockReset.CLID_T <- clockResetR.CLID_T,set_d1 <- setR_d1,set_turnF <- setR_turnF,set_obstacleF <- setR_obstacleF,set_l <- setR_l,set_resumeF <- setR_resumeF,set_stopF <- setR_stopF,set_a <- setR_a,set_d0 <- setR_d0,set_odometerF <- setR_odometerF]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,clockResetL.CLID_T <- clockReset.CLID_T,setL_a <- set_a,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF,setL_odometerF <- set_odometerF,setL_l <- set_l]]
-						 [[setR_d1 <- set_d1,setR_obstacleF <- set_obstacleF,clockResetR.CLID_T <- clockReset.CLID_T,setR_a <- set_a,setR_turnF <- set_turnF,setR_stopF <- set_stopF,setR_d0 <- set_d0,setR_resumeF <- set_resumeF,setR_odometerF <- set_odometerF,setR_l <- set_l]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_d1 <- set_d1,setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_l <- set_l,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_a <- set_a,setL_d0 <- set_d0,setL_odometerF <- set_odometerF]]
+						 [[clockResetR.CLID_T <- clockReset.CLID_T,setR_d1 <- set_d1,setR_turnF <- set_turnF,setR_obstacleF <- set_obstacleF,setR_l <- set_l,setR_resumeF <- set_resumeF,setR_stopF <- set_stopF,setR_a <- set_a,setR_d0 <- set_d0,setR_odometerF <- set_odometerF]]
 						)\union(enteredSS,{terminate}) 
 					)
 					During 		= share__choice(([] e__ : enteredSS @ e__ -> SKIP))
@@ -1756,11 +1762,11 @@ exports
 						 				 [[i::interrupt <- x__ | x__ <- {|internal__.NID_i|}]]
 						 				 )
 						 				  [[ share__ <- x__ | x__ <- {| share__ |} ]] 
-						 				  [[set_obstacleF <- setL_obstacleF,set_turnF <- setL_turnF,set_stopF <- setL_stopF]]
+						 				  [[set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_stopF <- setL_stopF]]
 						 				 )
 						 				 [| union(union(union(flowevts,transSync),{|terminate,endexec,startexec|}),{|share__
-						 				 			,setL_obstacleF
 						 				 			,setL_turnF
+						 				 			,setL_obstacleF
 						 				 			,setL_stopF
 						 				|}) |]
 						 				 ((i::enter -> Transitions(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
@@ -1768,9 +1774,9 @@ exports
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-						 				  [[ share__ <- x__ | x__ <- {| share__,setL_obstacleF,setL_turnF,setL_stopF |} ]]
+						 				  [[ share__ <- x__ | x__ <- {| share__,setL_turnF,setL_obstacleF,setL_stopF |} ]]
 						 				 )
-						 				)[[setL_obstacleF <- set_obstacleF,setL_turnF <- set_turnF,setL_stopF <- set_stopF]]
+						 				)[[setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_stopF <- set_stopF]]
 						 				)
 						 			)
 						 			 \ hideSet)
@@ -1787,37 +1793,37 @@ exports
 						 	)\{|get_CLID_EmptyCycle|}
 						 )
 						 ))
-						  [[ share__ <- x__ | x__ <- {| share__,setR_d1,setR_obstacleF,clockResetR.CLID_T,setR_a,setR_turnF,setR_stopF,setR_d0,setR_resumeF,setR_odometerF,setR_l |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,clockReset.CLID_T <- clockResetL.CLID_T,set_a <- setL_a,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF,set_odometerF <- setL_odometerF,set_l <- setL_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetR.CLID_T,setR_d1,setR_turnF,setR_obstacleF,setR_l,setR_resumeF,setR_stopF,setR_a,setR_d0,setR_odometerF |} ]] 
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_d1 <- setL_d1,set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_l <- setL_l,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_a <- setL_a,set_d0 <- setL_d0,set_odometerF <- setL_odometerF]]
 						 )
 						 [| union(union(enteredSS,{| interrupt, terminate |}),{|share__
-						 			,setL_d1
-						 			,setL_obstacleF
 						 			,clockResetL.CLID_T
-						 			,setL_a
+						 			,setL_d1
 						 			,setL_turnF
-						 			,setL_stopF
-						 			,setL_d0
-						 			,setL_resumeF
-						 			,setL_odometerF
+						 			,setL_obstacleF
 						 			,setL_l
-						 			,setR_d1
-						 			 			,setR_obstacleF
-						 			 			,clockResetR.CLID_T
-						 			 			,setR_a
+						 			,setL_resumeF
+						 			,setL_stopF
+						 			,setL_a
+						 			,setL_d0
+						 			,setL_odometerF
+						 			,clockResetR.CLID_T
+						 			 			,setR_d1
 						 			 			,setR_turnF
-						 			 			,setR_stopF
-						 			 			,setR_d0
-						 			 			,setR_resumeF
-						 			 			,setR_odometerF
+						 			 			,setR_obstacleF
 						 			 			,setR_l
+						 			 			,setR_resumeF
+						 			 			,setR_stopF
+						 			 			,setR_a
+						 			 			,setR_d0
+						 			 			,setR_odometerF
 						 			|}) |]
 						 ((During)
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,clockResetL.CLID_T,setL_a,setL_turnF,setL_stopF,setL_d0,setL_resumeF,setL_odometerF,setL_l |} ]]
-						  [[set_d1 <- setR_d1,set_obstacleF <- setR_obstacleF,clockReset.CLID_T <- clockResetR.CLID_T,set_a <- setR_a,set_turnF <- setR_turnF,set_stopF <- setR_stopF,set_d0 <- setR_d0,set_resumeF <- setR_resumeF,set_odometerF <- setR_odometerF,set_l <- setR_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_d1,setL_turnF,setL_obstacleF,setL_l,setL_resumeF,setL_stopF,setL_a,setL_d0,setL_odometerF |} ]]
+						  [[clockReset.CLID_T <- clockResetR.CLID_T,set_d1 <- setR_d1,set_turnF <- setR_turnF,set_obstacleF <- setR_obstacleF,set_l <- setR_l,set_resumeF <- setR_resumeF,set_stopF <- setR_stopF,set_a <- setR_a,set_d0 <- setR_d0,set_odometerF <- setR_odometerF]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,clockResetL.CLID_T <- clockReset.CLID_T,setL_a <- set_a,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF,setL_odometerF <- set_odometerF,setL_l <- set_l]]
-						 [[setR_d1 <- set_d1,setR_obstacleF <- set_obstacleF,clockResetR.CLID_T <- clockReset.CLID_T,setR_a <- set_a,setR_turnF <- set_turnF,setR_stopF <- set_stopF,setR_d0 <- set_d0,setR_resumeF <- set_resumeF,setR_odometerF <- set_odometerF,setR_l <- set_l]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_d1 <- set_d1,setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_l <- set_l,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_a <- set_a,setL_d0 <- set_d0,setL_odometerF <- set_odometerF]]
+						 [[clockResetR.CLID_T <- clockReset.CLID_T,setR_d1 <- set_d1,setR_turnF <- set_turnF,setR_obstacleF <- set_obstacleF,setR_l <- set_l,setR_resumeF <- set_resumeF,setR_stopF <- set_stopF,setR_a <- set_a,setR_d0 <- set_d0,setR_odometerF <- set_odometerF]]
 						)\{terminate} 
 					)
 					During 		= share__choice(([] e__ : enteredSS @ e__ -> SKIP))
@@ -1830,7 +1836,7 @@ exports
 						    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = ((let
-					Trans = share__choice(get_stop?stop -> get_obstacleF?obstacleF -> get_turnF?turnF -> get_stopF?stopF -> get_turn?turn -> get_obstacle?obstacle -> TimeOut_1(
+					Trans = share__choice(get_turnF?turnF -> get_obstacleF?obstacleF -> get_turn?turn -> get_obstacle?obstacle -> get_stopF?stopF -> get_stop?stop -> TimeOut_1(
 						 (share__ -> SKIP
 						 [] dbisim((true)&(internal__!NID_i -> SKIP ;  ((((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; EmptyCycle::enter -> SKIP))))
 						 [] dbisim(((not (((((((true and (((member(turn,{true.a | a <- core_real}) and turnF))))) or ((true and (((member(obstacle,{true.l | l <- pre_pkg_main_sim_Loc}) and obstacleF))))))) or ((true and (((member(stop,{true}) and stopF))))))))))&(internal__!NID_EmptyCycle -> SKIP ; get_turn?b__?x__ -> set_a!x__ -> SKIP;
@@ -2149,22 +2155,22 @@ exports
 						 				 [[i::interrupt <- x__ | x__ <- {|internal__.NID_i|}]]
 						 				 )
 						 				  [[ share__ <- x__ | x__ <- {| share__ |} ]] 
-						 				  [[clockReset.CLID_T <- clockResetL.CLID_T,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_resumeF <- setL_resumeF]]
+						 				  [[clockReset.CLID_T <- clockResetL.CLID_T,set_turnF <- setL_turnF,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF]]
 						 				 )
 						 				 [| union(union(union(flowevts,transSync),{|terminate,endexec,startexec|}),{|share__
 						 				 			,clockResetL.CLID_T
 						 				 			,setL_turnF
-						 				 			,setL_stopF
 						 				 			,setL_resumeF
+						 				 			,setL_stopF
 						 				|}) |]
 						 				 ((i::enter -> Transitions(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_lv,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-						 				  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_turnF,setL_stopF,setL_resumeF |} ]]
+						 				  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_turnF,setL_resumeF,setL_stopF |} ]]
 						 				 )
-						 				)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_resumeF <- set_resumeF]]
+						 				)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_turnF <- set_turnF,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF]]
 						 				)
 						 			)
 						 			 \ hideSet)
@@ -2181,37 +2187,37 @@ exports
 						 	)\{|get_CLID_EmptyCycle|}
 						 )
 						 ))
-						  [[ share__ <- x__ | x__ <- {| share__,setR_d1,setR_obstacleF,clockResetR.CLID_T,setR_a,setR_turnF,setR_stopF,setR_d0,setR_resumeF,setR_odometerF,setR_l |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,clockReset.CLID_T <- clockResetL.CLID_T,set_a <- setL_a,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF,set_odometerF <- setL_odometerF,set_l <- setL_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetR.CLID_T,setR_d1,setR_turnF,setR_obstacleF,setR_l,setR_resumeF,setR_stopF,setR_a,setR_d0,setR_odometerF |} ]] 
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_d1 <- setL_d1,set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_l <- setL_l,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_a <- setL_a,set_d0 <- setL_d0,set_odometerF <- setL_odometerF]]
 						 )
 						 [| union(union(enteredSS,{| interrupt, terminate |}),{|share__
-						 			,setL_d1
-						 			,setL_obstacleF
 						 			,clockResetL.CLID_T
-						 			,setL_a
+						 			,setL_d1
 						 			,setL_turnF
-						 			,setL_stopF
-						 			,setL_d0
-						 			,setL_resumeF
-						 			,setL_odometerF
+						 			,setL_obstacleF
 						 			,setL_l
-						 			,setR_d1
-						 			 			,setR_obstacleF
-						 			 			,clockResetR.CLID_T
-						 			 			,setR_a
+						 			,setL_resumeF
+						 			,setL_stopF
+						 			,setL_a
+						 			,setL_d0
+						 			,setL_odometerF
+						 			,clockResetR.CLID_T
+						 			 			,setR_d1
 						 			 			,setR_turnF
-						 			 			,setR_stopF
-						 			 			,setR_d0
-						 			 			,setR_resumeF
-						 			 			,setR_odometerF
+						 			 			,setR_obstacleF
 						 			 			,setR_l
+						 			 			,setR_resumeF
+						 			 			,setR_stopF
+						 			 			,setR_a
+						 			 			,setR_d0
+						 			 			,setR_odometerF
 						 			|}) |]
 						 ((During)
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,clockResetL.CLID_T,setL_a,setL_turnF,setL_stopF,setL_d0,setL_resumeF,setL_odometerF,setL_l |} ]]
-						  [[set_d1 <- setR_d1,set_obstacleF <- setR_obstacleF,clockReset.CLID_T <- clockResetR.CLID_T,set_a <- setR_a,set_turnF <- setR_turnF,set_stopF <- setR_stopF,set_d0 <- setR_d0,set_resumeF <- setR_resumeF,set_odometerF <- setR_odometerF,set_l <- setR_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_d1,setL_turnF,setL_obstacleF,setL_l,setL_resumeF,setL_stopF,setL_a,setL_d0,setL_odometerF |} ]]
+						  [[clockReset.CLID_T <- clockResetR.CLID_T,set_d1 <- setR_d1,set_turnF <- setR_turnF,set_obstacleF <- setR_obstacleF,set_l <- setR_l,set_resumeF <- setR_resumeF,set_stopF <- setR_stopF,set_a <- setR_a,set_d0 <- setR_d0,set_odometerF <- setR_odometerF]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,clockResetL.CLID_T <- clockReset.CLID_T,setL_a <- set_a,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF,setL_odometerF <- set_odometerF,setL_l <- set_l]]
-						 [[setR_d1 <- set_d1,setR_obstacleF <- set_obstacleF,clockResetR.CLID_T <- clockReset.CLID_T,setR_a <- set_a,setR_turnF <- set_turnF,setR_stopF <- set_stopF,setR_d0 <- set_d0,setR_resumeF <- set_resumeF,setR_odometerF <- set_odometerF,setR_l <- set_l]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_d1 <- set_d1,setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_l <- set_l,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_a <- set_a,setL_d0 <- set_d0,setL_odometerF <- set_odometerF]]
+						 [[clockResetR.CLID_T <- clockReset.CLID_T,setR_d1 <- set_d1,setR_turnF <- set_turnF,setR_obstacleF <- set_obstacleF,setR_l <- set_l,setR_resumeF <- set_resumeF,setR_stopF <- set_stopF,setR_a <- set_a,setR_d0 <- set_d0,setR_odometerF <- set_odometerF]]
 						)\union(enteredSS,{terminate}) 
 					)
 					During 		= share__choice(([] e__ : enteredSS @ e__ -> SKIP))
@@ -2280,22 +2286,22 @@ exports
 						 				 [[i::interrupt <- x__ | x__ <- {|internal__.NID_i|}]]
 						 				 )
 						 				  [[ share__ <- x__ | x__ <- {| share__ |} ]] 
-						 				  [[clockReset.CLID_T <- clockResetL.CLID_T,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_resumeF <- setL_resumeF]]
+						 				  [[clockReset.CLID_T <- clockResetL.CLID_T,set_turnF <- setL_turnF,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF]]
 						 				 )
 						 				 [| union(union(union(flowevts,transSync),{|terminate,endexec,startexec|}),{|share__
 						 				 			,clockResetL.CLID_T
 						 				 			,setL_turnF
-						 				 			,setL_stopF
 						 				 			,setL_resumeF
+						 				 			,setL_stopF
 						 				|}) |]
 						 				 ((i::enter -> Transitions(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_lv,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-						 				  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_turnF,setL_stopF,setL_resumeF |} ]]
+						 				  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_turnF,setL_resumeF,setL_stopF |} ]]
 						 				 )
-						 				)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_resumeF <- set_resumeF]]
+						 				)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_turnF <- set_turnF,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF]]
 						 				)
 						 			)
 						 			 \ hideSet)
@@ -2312,37 +2318,37 @@ exports
 						 	)\{|get_CLID_EmptyCycle|}
 						 )
 						 ))
-						  [[ share__ <- x__ | x__ <- {| share__,setR_d1,setR_obstacleF,clockResetR.CLID_T,setR_a,setR_turnF,setR_stopF,setR_d0,setR_resumeF,setR_odometerF,setR_l |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,clockReset.CLID_T <- clockResetL.CLID_T,set_a <- setL_a,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF,set_odometerF <- setL_odometerF,set_l <- setL_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetR.CLID_T,setR_d1,setR_turnF,setR_obstacleF,setR_l,setR_resumeF,setR_stopF,setR_a,setR_d0,setR_odometerF |} ]] 
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_d1 <- setL_d1,set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_l <- setL_l,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_a <- setL_a,set_d0 <- setL_d0,set_odometerF <- setL_odometerF]]
 						 )
 						 [| union(union(enteredSS,{| interrupt, terminate |}),{|share__
-						 			,setL_d1
-						 			,setL_obstacleF
 						 			,clockResetL.CLID_T
-						 			,setL_a
+						 			,setL_d1
 						 			,setL_turnF
-						 			,setL_stopF
-						 			,setL_d0
-						 			,setL_resumeF
-						 			,setL_odometerF
+						 			,setL_obstacleF
 						 			,setL_l
-						 			,setR_d1
-						 			 			,setR_obstacleF
-						 			 			,clockResetR.CLID_T
-						 			 			,setR_a
+						 			,setL_resumeF
+						 			,setL_stopF
+						 			,setL_a
+						 			,setL_d0
+						 			,setL_odometerF
+						 			,clockResetR.CLID_T
+						 			 			,setR_d1
 						 			 			,setR_turnF
-						 			 			,setR_stopF
-						 			 			,setR_d0
-						 			 			,setR_resumeF
-						 			 			,setR_odometerF
+						 			 			,setR_obstacleF
 						 			 			,setR_l
+						 			 			,setR_resumeF
+						 			 			,setR_stopF
+						 			 			,setR_a
+						 			 			,setR_d0
+						 			 			,setR_odometerF
 						 			|}) |]
 						 ((During)
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,clockResetL.CLID_T,setL_a,setL_turnF,setL_stopF,setL_d0,setL_resumeF,setL_odometerF,setL_l |} ]]
-						  [[set_d1 <- setR_d1,set_obstacleF <- setR_obstacleF,clockReset.CLID_T <- clockResetR.CLID_T,set_a <- setR_a,set_turnF <- setR_turnF,set_stopF <- setR_stopF,set_d0 <- setR_d0,set_resumeF <- setR_resumeF,set_odometerF <- setR_odometerF,set_l <- setR_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_d1,setL_turnF,setL_obstacleF,setL_l,setL_resumeF,setL_stopF,setL_a,setL_d0,setL_odometerF |} ]]
+						  [[clockReset.CLID_T <- clockResetR.CLID_T,set_d1 <- setR_d1,set_turnF <- setR_turnF,set_obstacleF <- setR_obstacleF,set_l <- setR_l,set_resumeF <- setR_resumeF,set_stopF <- setR_stopF,set_a <- setR_a,set_d0 <- setR_d0,set_odometerF <- setR_odometerF]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,clockResetL.CLID_T <- clockReset.CLID_T,setL_a <- set_a,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF,setL_odometerF <- set_odometerF,setL_l <- set_l]]
-						 [[setR_d1 <- set_d1,setR_obstacleF <- set_obstacleF,clockResetR.CLID_T <- clockReset.CLID_T,setR_a <- set_a,setR_turnF <- set_turnF,setR_stopF <- set_stopF,setR_d0 <- set_d0,setR_resumeF <- set_resumeF,setR_odometerF <- set_odometerF,setR_l <- set_l]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_d1 <- set_d1,setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_l <- set_l,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_a <- set_a,setL_d0 <- set_d0,setL_odometerF <- set_odometerF]]
+						 [[clockResetR.CLID_T <- clockReset.CLID_T,setR_d1 <- set_d1,setR_turnF <- set_turnF,setR_obstacleF <- set_obstacleF,setR_l <- set_l,setR_resumeF <- set_resumeF,setR_stopF <- set_stopF,setR_a <- set_a,setR_d0 <- set_d0,setR_odometerF <- set_odometerF]]
 						)\{terminate} 
 					)
 					During 		= share__choice(([] e__ : enteredSS @ e__ -> SKIP))
@@ -2355,7 +2361,7 @@ exports
 						    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = ((let
-					Trans = share__choice(get_stop?stop -> get_CLID_T?T -> get_turnF?turnF -> get_stopF?stopF -> get_resumeF?resumeF -> get_turn?turn -> get_resume?resume -> TimeOut_1(
+					Trans = share__choice(get_CLID_T?T -> get_turnF?turnF -> get_turn?turn -> get_resumeF?resumeF -> get_stopF?stopF -> get_stop?stop -> get_resume?resume -> TimeOut_1(
 						 (share__ -> SKIP
 						 [] dbisim((true)&(internal__!NID_i -> SKIP ;  ((((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; EmptyCycle::enter -> SKIP))))
 						 [] dbisim(((not ((((((((T>const_pre_pkg_MovementPkg_sim_Movement_evadeTime) and (((member(turn,{true.a | a <- core_real}) and turnF))))) or (((T>const_pre_pkg_MovementPkg_sim_Movement_evadeTime) and (((member(stop,{true}) and stopF))))))) or (((T>const_pre_pkg_MovementPkg_sim_Movement_evadeTime) and (((member(resume,{true}) and resumeF))))))))))&(internal__!NID_EmptyCycle -> SKIP ; get_turn?b__?x__ -> set_a!x__ -> SKIP
@@ -2713,22 +2719,22 @@ exports
 						 				 [[i::interrupt <- x__ | x__ <- {|internal__.NID_i|}]]
 						 				 )
 						 				  [[ share__ <- x__ | x__ <- {| share__ |} ]] 
-						 				  [[set_obstacleF <- setL_obstacleF,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_resumeF <- setL_resumeF]]
+						 				  [[set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF]]
 						 				 )
 						 				 [| union(union(union(flowevts,transSync),{|terminate,endexec,startexec|}),{|share__
-						 				 			,setL_obstacleF
 						 				 			,setL_turnF
-						 				 			,setL_stopF
+						 				 			,setL_obstacleF
 						 				 			,setL_resumeF
+						 				 			,setL_stopF
 						 				|}) |]
 						 				 ((i::enter -> Transitions(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_lv,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-						 				  [[ share__ <- x__ | x__ <- {| share__,setL_obstacleF,setL_turnF,setL_stopF,setL_resumeF |} ]]
+						 				  [[ share__ <- x__ | x__ <- {| share__,setL_turnF,setL_obstacleF,setL_resumeF,setL_stopF |} ]]
 						 				 )
-						 				)[[setL_obstacleF <- set_obstacleF,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_resumeF <- set_resumeF]]
+						 				)[[setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF]]
 						 				)
 						 			)
 						 			 \ hideSet)
@@ -2745,37 +2751,37 @@ exports
 						 	)\{|get_CLID_EmptyCycle|}
 						 )
 						 ))
-						  [[ share__ <- x__ | x__ <- {| share__,setR_d1,setR_obstacleF,clockResetR.CLID_T,setR_a,setR_turnF,setR_stopF,setR_d0,setR_resumeF,setR_odometerF,setR_l |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,clockReset.CLID_T <- clockResetL.CLID_T,set_a <- setL_a,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF,set_odometerF <- setL_odometerF,set_l <- setL_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetR.CLID_T,setR_d1,setR_turnF,setR_obstacleF,setR_l,setR_resumeF,setR_stopF,setR_a,setR_d0,setR_odometerF |} ]] 
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_d1 <- setL_d1,set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_l <- setL_l,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_a <- setL_a,set_d0 <- setL_d0,set_odometerF <- setL_odometerF]]
 						 )
 						 [| union(union(enteredSS,{| interrupt, terminate |}),{|share__
-						 			,setL_d1
-						 			,setL_obstacleF
 						 			,clockResetL.CLID_T
-						 			,setL_a
+						 			,setL_d1
 						 			,setL_turnF
-						 			,setL_stopF
-						 			,setL_d0
-						 			,setL_resumeF
-						 			,setL_odometerF
+						 			,setL_obstacleF
 						 			,setL_l
-						 			,setR_d1
-						 			 			,setR_obstacleF
-						 			 			,clockResetR.CLID_T
-						 			 			,setR_a
+						 			,setL_resumeF
+						 			,setL_stopF
+						 			,setL_a
+						 			,setL_d0
+						 			,setL_odometerF
+						 			,clockResetR.CLID_T
+						 			 			,setR_d1
 						 			 			,setR_turnF
-						 			 			,setR_stopF
-						 			 			,setR_d0
-						 			 			,setR_resumeF
-						 			 			,setR_odometerF
+						 			 			,setR_obstacleF
 						 			 			,setR_l
+						 			 			,setR_resumeF
+						 			 			,setR_stopF
+						 			 			,setR_a
+						 			 			,setR_d0
+						 			 			,setR_odometerF
 						 			|}) |]
 						 ((During)
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,clockResetL.CLID_T,setL_a,setL_turnF,setL_stopF,setL_d0,setL_resumeF,setL_odometerF,setL_l |} ]]
-						  [[set_d1 <- setR_d1,set_obstacleF <- setR_obstacleF,clockReset.CLID_T <- clockResetR.CLID_T,set_a <- setR_a,set_turnF <- setR_turnF,set_stopF <- setR_stopF,set_d0 <- setR_d0,set_resumeF <- setR_resumeF,set_odometerF <- setR_odometerF,set_l <- setR_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_d1,setL_turnF,setL_obstacleF,setL_l,setL_resumeF,setL_stopF,setL_a,setL_d0,setL_odometerF |} ]]
+						  [[clockReset.CLID_T <- clockResetR.CLID_T,set_d1 <- setR_d1,set_turnF <- setR_turnF,set_obstacleF <- setR_obstacleF,set_l <- setR_l,set_resumeF <- setR_resumeF,set_stopF <- setR_stopF,set_a <- setR_a,set_d0 <- setR_d0,set_odometerF <- setR_odometerF]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,clockResetL.CLID_T <- clockReset.CLID_T,setL_a <- set_a,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF,setL_odometerF <- set_odometerF,setL_l <- set_l]]
-						 [[setR_d1 <- set_d1,setR_obstacleF <- set_obstacleF,clockResetR.CLID_T <- clockReset.CLID_T,setR_a <- set_a,setR_turnF <- set_turnF,setR_stopF <- set_stopF,setR_d0 <- set_d0,setR_resumeF <- set_resumeF,setR_odometerF <- set_odometerF,setR_l <- set_l]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_d1 <- set_d1,setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_l <- set_l,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_a <- set_a,setL_d0 <- set_d0,setL_odometerF <- set_odometerF]]
+						 [[clockResetR.CLID_T <- clockReset.CLID_T,setR_d1 <- set_d1,setR_turnF <- set_turnF,setR_obstacleF <- set_obstacleF,setR_l <- set_l,setR_resumeF <- set_resumeF,setR_stopF <- set_stopF,setR_a <- set_a,setR_d0 <- set_d0,setR_odometerF <- set_odometerF]]
 						)\union(enteredSS,{terminate}) 
 					)
 					During 		= share__choice(([] e__ : enteredSS @ e__ -> SKIP))
@@ -2845,22 +2851,22 @@ exports
 						 				 [[i::interrupt <- x__ | x__ <- {|internal__.NID_i|}]]
 						 				 )
 						 				  [[ share__ <- x__ | x__ <- {| share__ |} ]] 
-						 				  [[set_obstacleF <- setL_obstacleF,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_resumeF <- setL_resumeF]]
+						 				  [[set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF]]
 						 				 )
 						 				 [| union(union(union(flowevts,transSync),{|terminate,endexec,startexec|}),{|share__
-						 				 			,setL_obstacleF
 						 				 			,setL_turnF
-						 				 			,setL_stopF
+						 				 			,setL_obstacleF
 						 				 			,setL_resumeF
+						 				 			,setL_stopF
 						 				|}) |]
 						 				 ((i::enter -> Transitions(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_lv,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-						 				  [[ share__ <- x__ | x__ <- {| share__,setL_obstacleF,setL_turnF,setL_stopF,setL_resumeF |} ]]
+						 				  [[ share__ <- x__ | x__ <- {| share__,setL_turnF,setL_obstacleF,setL_resumeF,setL_stopF |} ]]
 						 				 )
-						 				)[[setL_obstacleF <- set_obstacleF,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_resumeF <- set_resumeF]]
+						 				)[[setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF]]
 						 				)
 						 			)
 						 			 \ hideSet)
@@ -2877,37 +2883,37 @@ exports
 						 	)\{|get_CLID_EmptyCycle|}
 						 )
 						 ))
-						  [[ share__ <- x__ | x__ <- {| share__,setR_d1,setR_obstacleF,clockResetR.CLID_T,setR_a,setR_turnF,setR_stopF,setR_d0,setR_resumeF,setR_odometerF,setR_l |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,clockReset.CLID_T <- clockResetL.CLID_T,set_a <- setL_a,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF,set_odometerF <- setL_odometerF,set_l <- setL_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetR.CLID_T,setR_d1,setR_turnF,setR_obstacleF,setR_l,setR_resumeF,setR_stopF,setR_a,setR_d0,setR_odometerF |} ]] 
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_d1 <- setL_d1,set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_l <- setL_l,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_a <- setL_a,set_d0 <- setL_d0,set_odometerF <- setL_odometerF]]
 						 )
 						 [| union(union(enteredSS,{| interrupt, terminate |}),{|share__
-						 			,setL_d1
-						 			,setL_obstacleF
 						 			,clockResetL.CLID_T
-						 			,setL_a
+						 			,setL_d1
 						 			,setL_turnF
-						 			,setL_stopF
-						 			,setL_d0
-						 			,setL_resumeF
-						 			,setL_odometerF
+						 			,setL_obstacleF
 						 			,setL_l
-						 			,setR_d1
-						 			 			,setR_obstacleF
-						 			 			,clockResetR.CLID_T
-						 			 			,setR_a
+						 			,setL_resumeF
+						 			,setL_stopF
+						 			,setL_a
+						 			,setL_d0
+						 			,setL_odometerF
+						 			,clockResetR.CLID_T
+						 			 			,setR_d1
 						 			 			,setR_turnF
-						 			 			,setR_stopF
-						 			 			,setR_d0
-						 			 			,setR_resumeF
-						 			 			,setR_odometerF
+						 			 			,setR_obstacleF
 						 			 			,setR_l
+						 			 			,setR_resumeF
+						 			 			,setR_stopF
+						 			 			,setR_a
+						 			 			,setR_d0
+						 			 			,setR_odometerF
 						 			|}) |]
 						 ((During)
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,clockResetL.CLID_T,setL_a,setL_turnF,setL_stopF,setL_d0,setL_resumeF,setL_odometerF,setL_l |} ]]
-						  [[set_d1 <- setR_d1,set_obstacleF <- setR_obstacleF,clockReset.CLID_T <- clockResetR.CLID_T,set_a <- setR_a,set_turnF <- setR_turnF,set_stopF <- setR_stopF,set_d0 <- setR_d0,set_resumeF <- setR_resumeF,set_odometerF <- setR_odometerF,set_l <- setR_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_d1,setL_turnF,setL_obstacleF,setL_l,setL_resumeF,setL_stopF,setL_a,setL_d0,setL_odometerF |} ]]
+						  [[clockReset.CLID_T <- clockResetR.CLID_T,set_d1 <- setR_d1,set_turnF <- setR_turnF,set_obstacleF <- setR_obstacleF,set_l <- setR_l,set_resumeF <- setR_resumeF,set_stopF <- setR_stopF,set_a <- setR_a,set_d0 <- setR_d0,set_odometerF <- setR_odometerF]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,clockResetL.CLID_T <- clockReset.CLID_T,setL_a <- set_a,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF,setL_odometerF <- set_odometerF,setL_l <- set_l]]
-						 [[setR_d1 <- set_d1,setR_obstacleF <- set_obstacleF,clockResetR.CLID_T <- clockReset.CLID_T,setR_a <- set_a,setR_turnF <- set_turnF,setR_stopF <- set_stopF,setR_d0 <- set_d0,setR_resumeF <- set_resumeF,setR_odometerF <- set_odometerF,setR_l <- set_l]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_d1 <- set_d1,setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_l <- set_l,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_a <- set_a,setL_d0 <- set_d0,setL_odometerF <- set_odometerF]]
+						 [[clockResetR.CLID_T <- clockReset.CLID_T,setR_d1 <- set_d1,setR_turnF <- set_turnF,setR_obstacleF <- set_obstacleF,setR_l <- set_l,setR_resumeF <- set_resumeF,setR_stopF <- set_stopF,setR_a <- set_a,setR_d0 <- set_d0,setR_odometerF <- set_odometerF]]
 						)\{terminate} 
 					)
 					During 		= share__choice(([] e__ : enteredSS @ e__ -> SKIP))
@@ -2920,7 +2926,7 @@ exports
 						    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = ((let
-					Trans = share__choice(get_stop?stop -> get_obstacleF?obstacleF -> get_turnF?turnF -> get_stopF?stopF -> get_resumeF?resumeF -> get_resume?resume -> get_turn?turn -> get_obstacle?obstacle -> TimeOut_1(
+					Trans = share__choice(get_turnF?turnF -> get_obstacleF?obstacleF -> get_turn?turn -> get_resumeF?resumeF -> get_obstacle?obstacle -> get_stopF?stopF -> get_resume?resume -> get_stop?stop -> TimeOut_1(
 						 (share__ -> SKIP
 						 [] dbisim((true)&(internal__!NID_i -> SKIP ;  ((((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; EmptyCycle::enter -> SKIP))))
 						 [] dbisim(((not (((((((((true and (((member(resume,{true}) and resumeF))))) or ((true and (((member(turn,{true.a | a <- core_real}) and turnF))))))) or ((true and (((member(obstacle,{true.l | l <- pre_pkg_main_sim_Loc}) and obstacleF))))))) or ((true and (((member(stop,{true}) and stopF))))))))))&(internal__!NID_EmptyCycle -> SKIP ; get_turn?b__?x__ -> set_a!x__ -> SKIP;
@@ -3233,22 +3239,22 @@ exports
 						 				 [[i::interrupt <- x__ | x__ <- {|internal__.NID_i|}]]
 						 				 )
 						 				  [[ share__ <- x__ | x__ <- {| share__ |} ]] 
-						 				  [[set_d1 <- setL_d1,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF]]
+						 				  [[set_d1 <- setL_d1,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_d0 <- setL_d0]]
 						 				 )
 						 				 [| union(union(union(flowevts,transSync),{|terminate,endexec,startexec|}),{|share__
 						 				 			,setL_d1
+						 				 			,setL_resumeF
 						 				 			,setL_stopF
 						 				 			,setL_d0
-						 				 			,setL_resumeF
 						 				|}) |]
 						 				 ((i::enter -> Transitions(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_lv,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-						 				  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_stopF,setL_d0,setL_resumeF |} ]]
+						 				  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_resumeF,setL_stopF,setL_d0 |} ]]
 						 				 )
-						 				)[[setL_d1 <- set_d1,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF]]
+						 				)[[setL_d1 <- set_d1,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_d0 <- set_d0]]
 						 				)
 						 			)
 						 			 \ hideSet)
@@ -3265,37 +3271,37 @@ exports
 						 	)\{|get_CLID_EmptyCycle|}
 						 )
 						 ))
-						  [[ share__ <- x__ | x__ <- {| share__,setR_d1,setR_obstacleF,clockResetR.CLID_T,setR_a,setR_turnF,setR_stopF,setR_d0,setR_resumeF,setR_odometerF,setR_l |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,clockReset.CLID_T <- clockResetL.CLID_T,set_a <- setL_a,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF,set_odometerF <- setL_odometerF,set_l <- setL_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetR.CLID_T,setR_d1,setR_turnF,setR_obstacleF,setR_l,setR_resumeF,setR_stopF,setR_a,setR_d0,setR_odometerF |} ]] 
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_d1 <- setL_d1,set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_l <- setL_l,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_a <- setL_a,set_d0 <- setL_d0,set_odometerF <- setL_odometerF]]
 						 )
 						 [| union(union(enteredSS,{| interrupt, terminate |}),{|share__
-						 			,setL_d1
-						 			,setL_obstacleF
 						 			,clockResetL.CLID_T
-						 			,setL_a
+						 			,setL_d1
 						 			,setL_turnF
-						 			,setL_stopF
-						 			,setL_d0
-						 			,setL_resumeF
-						 			,setL_odometerF
+						 			,setL_obstacleF
 						 			,setL_l
-						 			,setR_d1
-						 			 			,setR_obstacleF
-						 			 			,clockResetR.CLID_T
-						 			 			,setR_a
+						 			,setL_resumeF
+						 			,setL_stopF
+						 			,setL_a
+						 			,setL_d0
+						 			,setL_odometerF
+						 			,clockResetR.CLID_T
+						 			 			,setR_d1
 						 			 			,setR_turnF
-						 			 			,setR_stopF
-						 			 			,setR_d0
-						 			 			,setR_resumeF
-						 			 			,setR_odometerF
+						 			 			,setR_obstacleF
 						 			 			,setR_l
+						 			 			,setR_resumeF
+						 			 			,setR_stopF
+						 			 			,setR_a
+						 			 			,setR_d0
+						 			 			,setR_odometerF
 						 			|}) |]
 						 ((During)
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,clockResetL.CLID_T,setL_a,setL_turnF,setL_stopF,setL_d0,setL_resumeF,setL_odometerF,setL_l |} ]]
-						  [[set_d1 <- setR_d1,set_obstacleF <- setR_obstacleF,clockReset.CLID_T <- clockResetR.CLID_T,set_a <- setR_a,set_turnF <- setR_turnF,set_stopF <- setR_stopF,set_d0 <- setR_d0,set_resumeF <- setR_resumeF,set_odometerF <- setR_odometerF,set_l <- setR_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_d1,setL_turnF,setL_obstacleF,setL_l,setL_resumeF,setL_stopF,setL_a,setL_d0,setL_odometerF |} ]]
+						  [[clockReset.CLID_T <- clockResetR.CLID_T,set_d1 <- setR_d1,set_turnF <- setR_turnF,set_obstacleF <- setR_obstacleF,set_l <- setR_l,set_resumeF <- setR_resumeF,set_stopF <- setR_stopF,set_a <- setR_a,set_d0 <- setR_d0,set_odometerF <- setR_odometerF]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,clockResetL.CLID_T <- clockReset.CLID_T,setL_a <- set_a,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF,setL_odometerF <- set_odometerF,setL_l <- set_l]]
-						 [[setR_d1 <- set_d1,setR_obstacleF <- set_obstacleF,clockResetR.CLID_T <- clockReset.CLID_T,setR_a <- set_a,setR_turnF <- set_turnF,setR_stopF <- set_stopF,setR_d0 <- set_d0,setR_resumeF <- set_resumeF,setR_odometerF <- set_odometerF,setR_l <- set_l]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_d1 <- set_d1,setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_l <- set_l,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_a <- set_a,setL_d0 <- set_d0,setL_odometerF <- set_odometerF]]
+						 [[clockResetR.CLID_T <- clockReset.CLID_T,setR_d1 <- set_d1,setR_turnF <- set_turnF,setR_obstacleF <- set_obstacleF,setR_l <- set_l,setR_resumeF <- set_resumeF,setR_stopF <- set_stopF,setR_a <- set_a,setR_d0 <- set_d0,setR_odometerF <- set_odometerF]]
 						)\union(enteredSS,{terminate}) 
 					)
 					During 		= share__choice(([] e__ : enteredSS @ e__ -> SKIP))
@@ -3358,22 +3364,22 @@ exports
 						 				 [[i::interrupt <- x__ | x__ <- {|internal__.NID_i|}]]
 						 				 )
 						 				  [[ share__ <- x__ | x__ <- {| share__ |} ]] 
-						 				  [[set_d1 <- setL_d1,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF]]
+						 				  [[set_d1 <- setL_d1,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_d0 <- setL_d0]]
 						 				 )
 						 				 [| union(union(union(flowevts,transSync),{|terminate,endexec,startexec|}),{|share__
 						 				 			,setL_d1
+						 				 			,setL_resumeF
 						 				 			,setL_stopF
 						 				 			,setL_d0
-						 				 			,setL_resumeF
 						 				|}) |]
 						 				 ((i::enter -> Transitions(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_lv,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-						 				  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_stopF,setL_d0,setL_resumeF |} ]]
+						 				  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_resumeF,setL_stopF,setL_d0 |} ]]
 						 				 )
-						 				)[[setL_d1 <- set_d1,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF]]
+						 				)[[setL_d1 <- set_d1,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_d0 <- set_d0]]
 						 				)
 						 			)
 						 			 \ hideSet)
@@ -3390,37 +3396,37 @@ exports
 						 	)\{|get_CLID_EmptyCycle|}
 						 )
 						 ))
-						  [[ share__ <- x__ | x__ <- {| share__,setR_d1,setR_obstacleF,clockResetR.CLID_T,setR_a,setR_turnF,setR_stopF,setR_d0,setR_resumeF,setR_odometerF,setR_l |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,clockReset.CLID_T <- clockResetL.CLID_T,set_a <- setL_a,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF,set_odometerF <- setL_odometerF,set_l <- setL_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetR.CLID_T,setR_d1,setR_turnF,setR_obstacleF,setR_l,setR_resumeF,setR_stopF,setR_a,setR_d0,setR_odometerF |} ]] 
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_d1 <- setL_d1,set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_l <- setL_l,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_a <- setL_a,set_d0 <- setL_d0,set_odometerF <- setL_odometerF]]
 						 )
 						 [| union(union(enteredSS,{| interrupt, terminate |}),{|share__
-						 			,setL_d1
-						 			,setL_obstacleF
 						 			,clockResetL.CLID_T
-						 			,setL_a
+						 			,setL_d1
 						 			,setL_turnF
-						 			,setL_stopF
-						 			,setL_d0
-						 			,setL_resumeF
-						 			,setL_odometerF
+						 			,setL_obstacleF
 						 			,setL_l
-						 			,setR_d1
-						 			 			,setR_obstacleF
-						 			 			,clockResetR.CLID_T
-						 			 			,setR_a
+						 			,setL_resumeF
+						 			,setL_stopF
+						 			,setL_a
+						 			,setL_d0
+						 			,setL_odometerF
+						 			,clockResetR.CLID_T
+						 			 			,setR_d1
 						 			 			,setR_turnF
-						 			 			,setR_stopF
-						 			 			,setR_d0
-						 			 			,setR_resumeF
-						 			 			,setR_odometerF
+						 			 			,setR_obstacleF
 						 			 			,setR_l
+						 			 			,setR_resumeF
+						 			 			,setR_stopF
+						 			 			,setR_a
+						 			 			,setR_d0
+						 			 			,setR_odometerF
 						 			|}) |]
 						 ((During)
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,clockResetL.CLID_T,setL_a,setL_turnF,setL_stopF,setL_d0,setL_resumeF,setL_odometerF,setL_l |} ]]
-						  [[set_d1 <- setR_d1,set_obstacleF <- setR_obstacleF,clockReset.CLID_T <- clockResetR.CLID_T,set_a <- setR_a,set_turnF <- setR_turnF,set_stopF <- setR_stopF,set_d0 <- setR_d0,set_resumeF <- setR_resumeF,set_odometerF <- setR_odometerF,set_l <- setR_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_d1,setL_turnF,setL_obstacleF,setL_l,setL_resumeF,setL_stopF,setL_a,setL_d0,setL_odometerF |} ]]
+						  [[clockReset.CLID_T <- clockResetR.CLID_T,set_d1 <- setR_d1,set_turnF <- setR_turnF,set_obstacleF <- setR_obstacleF,set_l <- setR_l,set_resumeF <- setR_resumeF,set_stopF <- setR_stopF,set_a <- setR_a,set_d0 <- setR_d0,set_odometerF <- setR_odometerF]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,clockResetL.CLID_T <- clockReset.CLID_T,setL_a <- set_a,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF,setL_odometerF <- set_odometerF,setL_l <- set_l]]
-						 [[setR_d1 <- set_d1,setR_obstacleF <- set_obstacleF,clockResetR.CLID_T <- clockReset.CLID_T,setR_a <- set_a,setR_turnF <- set_turnF,setR_stopF <- set_stopF,setR_d0 <- set_d0,setR_resumeF <- set_resumeF,setR_odometerF <- set_odometerF,setR_l <- set_l]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_d1 <- set_d1,setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_l <- set_l,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_a <- set_a,setL_d0 <- set_d0,setL_odometerF <- set_odometerF]]
+						 [[clockResetR.CLID_T <- clockReset.CLID_T,setR_d1 <- set_d1,setR_turnF <- set_turnF,setR_obstacleF <- set_obstacleF,setR_l <- set_l,setR_resumeF <- set_resumeF,setR_stopF <- set_stopF,setR_a <- set_a,setR_d0 <- set_d0,setR_odometerF <- set_odometerF]]
 						)\{terminate} 
 					)
 					During 		= share__choice(([] e__ : enteredSS @ e__ -> SKIP))
@@ -3433,7 +3439,7 @@ exports
 						    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = ((let
-					Trans = share__choice(get_d1?d1 -> get_stop?stop -> get_stopF?stopF -> get_d0?d0 -> get_resumeF?resumeF -> get_resume?resume -> TimeOut_1(
+					Trans = share__choice(get_d1?d1 -> get_resumeF?resumeF -> get_stopF?stopF -> get_d0?d0 -> get_stop?stop -> get_resume?resume -> TimeOut_1(
 						 (share__ -> SKIP
 						 [] dbisim((true)&(internal__!NID_i -> SKIP ;  ((((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; EmptyCycle::enter -> SKIP))))
 						 [] dbisim(((not (((((((((true and (((member(stop,{true}) and stopF))))) or ((Minus(d1, d0, core_real)>const_pre_pkg_MovementPkg_sim_Movement_stuckDist)))) or ((Minus(d1, d0, core_real)<=const_pre_pkg_MovementPkg_sim_Movement_stuckDist)))) or ((true and (((member(resume,{true}) and resumeF))))))))))&(internal__!NID_EmptyCycle -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
@@ -3749,22 +3755,22 @@ exports
 						 				 [[i::interrupt <- x__ | x__ <- {|internal__.NID_i|}]]
 						 				 )
 						 				  [[ share__ <- x__ | x__ <- {| share__ |} ]] 
-						 				  [[clockReset.CLID_T <- clockResetL.CLID_T,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_resumeF <- setL_resumeF]]
+						 				  [[clockReset.CLID_T <- clockResetL.CLID_T,set_turnF <- setL_turnF,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF]]
 						 				 )
 						 				 [| union(union(union(flowevts,transSync),{|terminate,endexec,startexec|}),{|share__
 						 				 			,clockResetL.CLID_T
 						 				 			,setL_turnF
-						 				 			,setL_stopF
 						 				 			,setL_resumeF
+						 				 			,setL_stopF
 						 				|}) |]
 						 				 ((i::enter -> Transitions(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_lv,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-						 				  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_turnF,setL_stopF,setL_resumeF |} ]]
+						 				  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_turnF,setL_resumeF,setL_stopF |} ]]
 						 				 )
-						 				)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_resumeF <- set_resumeF]]
+						 				)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_turnF <- set_turnF,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF]]
 						 				)
 						 			)
 						 			 \ hideSet)
@@ -3781,37 +3787,37 @@ exports
 						 	)\{|get_CLID_EmptyCycle|}
 						 )
 						 ))
-						  [[ share__ <- x__ | x__ <- {| share__,setR_d1,setR_obstacleF,clockResetR.CLID_T,setR_a,setR_turnF,setR_stopF,setR_d0,setR_resumeF,setR_odometerF,setR_l |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,clockReset.CLID_T <- clockResetL.CLID_T,set_a <- setL_a,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF,set_odometerF <- setL_odometerF,set_l <- setL_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetR.CLID_T,setR_d1,setR_turnF,setR_obstacleF,setR_l,setR_resumeF,setR_stopF,setR_a,setR_d0,setR_odometerF |} ]] 
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_d1 <- setL_d1,set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_l <- setL_l,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_a <- setL_a,set_d0 <- setL_d0,set_odometerF <- setL_odometerF]]
 						 )
 						 [| union(union(enteredSS,{| interrupt, terminate |}),{|share__
-						 			,setL_d1
-						 			,setL_obstacleF
 						 			,clockResetL.CLID_T
-						 			,setL_a
+						 			,setL_d1
 						 			,setL_turnF
-						 			,setL_stopF
-						 			,setL_d0
-						 			,setL_resumeF
-						 			,setL_odometerF
+						 			,setL_obstacleF
 						 			,setL_l
-						 			,setR_d1
-						 			 			,setR_obstacleF
-						 			 			,clockResetR.CLID_T
-						 			 			,setR_a
+						 			,setL_resumeF
+						 			,setL_stopF
+						 			,setL_a
+						 			,setL_d0
+						 			,setL_odometerF
+						 			,clockResetR.CLID_T
+						 			 			,setR_d1
 						 			 			,setR_turnF
-						 			 			,setR_stopF
-						 			 			,setR_d0
-						 			 			,setR_resumeF
-						 			 			,setR_odometerF
+						 			 			,setR_obstacleF
 						 			 			,setR_l
+						 			 			,setR_resumeF
+						 			 			,setR_stopF
+						 			 			,setR_a
+						 			 			,setR_d0
+						 			 			,setR_odometerF
 						 			|}) |]
 						 ((During)
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,clockResetL.CLID_T,setL_a,setL_turnF,setL_stopF,setL_d0,setL_resumeF,setL_odometerF,setL_l |} ]]
-						  [[set_d1 <- setR_d1,set_obstacleF <- setR_obstacleF,clockReset.CLID_T <- clockResetR.CLID_T,set_a <- setR_a,set_turnF <- setR_turnF,set_stopF <- setR_stopF,set_d0 <- setR_d0,set_resumeF <- setR_resumeF,set_odometerF <- setR_odometerF,set_l <- setR_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_d1,setL_turnF,setL_obstacleF,setL_l,setL_resumeF,setL_stopF,setL_a,setL_d0,setL_odometerF |} ]]
+						  [[clockReset.CLID_T <- clockResetR.CLID_T,set_d1 <- setR_d1,set_turnF <- setR_turnF,set_obstacleF <- setR_obstacleF,set_l <- setR_l,set_resumeF <- setR_resumeF,set_stopF <- setR_stopF,set_a <- setR_a,set_d0 <- setR_d0,set_odometerF <- setR_odometerF]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,clockResetL.CLID_T <- clockReset.CLID_T,setL_a <- set_a,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF,setL_odometerF <- set_odometerF,setL_l <- set_l]]
-						 [[setR_d1 <- set_d1,setR_obstacleF <- set_obstacleF,clockResetR.CLID_T <- clockReset.CLID_T,setR_a <- set_a,setR_turnF <- set_turnF,setR_stopF <- set_stopF,setR_d0 <- set_d0,setR_resumeF <- set_resumeF,setR_odometerF <- set_odometerF,setR_l <- set_l]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_d1 <- set_d1,setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_l <- set_l,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_a <- set_a,setL_d0 <- set_d0,setL_odometerF <- set_odometerF]]
+						 [[clockResetR.CLID_T <- clockReset.CLID_T,setR_d1 <- set_d1,setR_turnF <- set_turnF,setR_obstacleF <- set_obstacleF,setR_l <- set_l,setR_resumeF <- set_resumeF,setR_stopF <- set_stopF,setR_a <- set_a,setR_d0 <- set_d0,setR_odometerF <- set_odometerF]]
 						)\union(enteredSS,{terminate}) 
 					)
 					During 		= share__choice(([] e__ : enteredSS @ e__ -> SKIP))
@@ -3880,22 +3886,22 @@ exports
 						 				 [[i::interrupt <- x__ | x__ <- {|internal__.NID_i|}]]
 						 				 )
 						 				  [[ share__ <- x__ | x__ <- {| share__ |} ]] 
-						 				  [[clockReset.CLID_T <- clockResetL.CLID_T,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_resumeF <- setL_resumeF]]
+						 				  [[clockReset.CLID_T <- clockResetL.CLID_T,set_turnF <- setL_turnF,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF]]
 						 				 )
 						 				 [| union(union(union(flowevts,transSync),{|terminate,endexec,startexec|}),{|share__
 						 				 			,clockResetL.CLID_T
 						 				 			,setL_turnF
-						 				 			,setL_stopF
 						 				 			,setL_resumeF
+						 				 			,setL_stopF
 						 				|}) |]
 						 				 ((i::enter -> Transitions(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_lv,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						 				 		    const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-						 				  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_turnF,setL_stopF,setL_resumeF |} ]]
+						 				  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_turnF,setL_resumeF,setL_stopF |} ]]
 						 				 )
-						 				)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_resumeF <- set_resumeF]]
+						 				)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_turnF <- set_turnF,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF]]
 						 				)
 						 			)
 						 			 \ hideSet)
@@ -3912,37 +3918,37 @@ exports
 						 	)\{|get_CLID_EmptyCycle|}
 						 )
 						 ))
-						  [[ share__ <- x__ | x__ <- {| share__,setR_d1,setR_obstacleF,clockResetR.CLID_T,setR_a,setR_turnF,setR_stopF,setR_d0,setR_resumeF,setR_odometerF,setR_l |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,clockReset.CLID_T <- clockResetL.CLID_T,set_a <- setL_a,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_d0 <- setL_d0,set_resumeF <- setL_resumeF,set_odometerF <- setL_odometerF,set_l <- setL_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetR.CLID_T,setR_d1,setR_turnF,setR_obstacleF,setR_l,setR_resumeF,setR_stopF,setR_a,setR_d0,setR_odometerF |} ]] 
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_d1 <- setL_d1,set_turnF <- setL_turnF,set_obstacleF <- setL_obstacleF,set_l <- setL_l,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_a <- setL_a,set_d0 <- setL_d0,set_odometerF <- setL_odometerF]]
 						 )
 						 [| union(union(enteredSS,{| interrupt, terminate |}),{|share__
-						 			,setL_d1
-						 			,setL_obstacleF
 						 			,clockResetL.CLID_T
-						 			,setL_a
+						 			,setL_d1
 						 			,setL_turnF
-						 			,setL_stopF
-						 			,setL_d0
-						 			,setL_resumeF
-						 			,setL_odometerF
+						 			,setL_obstacleF
 						 			,setL_l
-						 			,setR_d1
-						 			 			,setR_obstacleF
-						 			 			,clockResetR.CLID_T
-						 			 			,setR_a
+						 			,setL_resumeF
+						 			,setL_stopF
+						 			,setL_a
+						 			,setL_d0
+						 			,setL_odometerF
+						 			,clockResetR.CLID_T
+						 			 			,setR_d1
 						 			 			,setR_turnF
-						 			 			,setR_stopF
-						 			 			,setR_d0
-						 			 			,setR_resumeF
-						 			 			,setR_odometerF
+						 			 			,setR_obstacleF
 						 			 			,setR_l
+						 			 			,setR_resumeF
+						 			 			,setR_stopF
+						 			 			,setR_a
+						 			 			,setR_d0
+						 			 			,setR_odometerF
 						 			|}) |]
 						 ((During)
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,clockResetL.CLID_T,setL_a,setL_turnF,setL_stopF,setL_d0,setL_resumeF,setL_odometerF,setL_l |} ]]
-						  [[set_d1 <- setR_d1,set_obstacleF <- setR_obstacleF,clockReset.CLID_T <- clockResetR.CLID_T,set_a <- setR_a,set_turnF <- setR_turnF,set_stopF <- setR_stopF,set_d0 <- setR_d0,set_resumeF <- setR_resumeF,set_odometerF <- setR_odometerF,set_l <- setR_l]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_d1,setL_turnF,setL_obstacleF,setL_l,setL_resumeF,setL_stopF,setL_a,setL_d0,setL_odometerF |} ]]
+						  [[clockReset.CLID_T <- clockResetR.CLID_T,set_d1 <- setR_d1,set_turnF <- setR_turnF,set_obstacleF <- setR_obstacleF,set_l <- setR_l,set_resumeF <- setR_resumeF,set_stopF <- setR_stopF,set_a <- setR_a,set_d0 <- setR_d0,set_odometerF <- setR_odometerF]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,clockResetL.CLID_T <- clockReset.CLID_T,setL_a <- set_a,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_d0 <- set_d0,setL_resumeF <- set_resumeF,setL_odometerF <- set_odometerF,setL_l <- set_l]]
-						 [[setR_d1 <- set_d1,setR_obstacleF <- set_obstacleF,clockResetR.CLID_T <- clockReset.CLID_T,setR_a <- set_a,setR_turnF <- set_turnF,setR_stopF <- set_stopF,setR_d0 <- set_d0,setR_resumeF <- set_resumeF,setR_odometerF <- set_odometerF,setR_l <- set_l]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_d1 <- set_d1,setL_turnF <- set_turnF,setL_obstacleF <- set_obstacleF,setL_l <- set_l,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_a <- set_a,setL_d0 <- set_d0,setL_odometerF <- set_odometerF]]
+						 [[clockResetR.CLID_T <- clockReset.CLID_T,setR_d1 <- set_d1,setR_turnF <- set_turnF,setR_obstacleF <- set_obstacleF,setR_l <- set_l,setR_resumeF <- set_resumeF,setR_stopF <- set_stopF,setR_a <- set_a,setR_d0 <- set_d0,setR_odometerF <- set_odometerF]]
 						)\{terminate} 
 					)
 					During 		= share__choice(([] e__ : enteredSS @ e__ -> SKIP))
@@ -3955,7 +3961,7 @@ exports
 						    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = ((let
-					Trans = share__choice(get_stop?stop -> get_CLID_T?T -> get_turnF?turnF -> get_stopF?stopF -> get_resumeF?resumeF -> get_turn?turn -> get_resume?resume -> TimeOut_1(
+					Trans = share__choice(get_CLID_T?T -> get_turnF?turnF -> get_turn?turn -> get_resumeF?resumeF -> get_stopF?stopF -> get_stop?stop -> get_resume?resume -> TimeOut_1(
 						 (share__ -> SKIP
 						 [] dbisim((true)&(internal__!NID_i -> SKIP ;  ((((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; EmptyCycle::enter -> SKIP))))
 						 [] dbisim(((not ((((((((T>const_pre_pkg_MovementPkg_sim_Movement_outPeriod) and (((member(turn,{true.a | a <- core_real}) and turnF))))) or (((T>const_pre_pkg_MovementPkg_sim_Movement_outPeriod) and (((member(stop,{true}) and stopF))))))) or (((T>const_pre_pkg_MovementPkg_sim_Movement_outPeriod) and (((member(resume,{true}) and resumeF))))))))))&(internal__!NID_EmptyCycle -> SKIP ; get_turn?b__?x__ -> set_a!x__ -> SKIP
@@ -4033,26 +4039,42 @@ exports
 		-- If it is in the context of a controller, the required operations not provided by the
 		-- controller will be declared here, and the defined operations will be defined in the
 		-- context of the Controller module, and therefore within scope of the state machine module.
-		CALL__clone_normal_Movement_TryingAgain_t11_op(id__,
+		CALL__clone_normal_Movement_Exploring_t21_op(id__,
 				    const_pre_pkg_MovementPkg_sim_Movement_lv,
 				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(clone_normal_Movement_TryingAgain_t11_opCall,0)
-		CALL__clone_normal_Movement_Going_t6_op(id__,
+				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(clone_normal_Movement_Exploring_t21_opCall,0)
+		CALL__stopOp(id__,
 				    const_pre_pkg_MovementPkg_sim_Movement_lv,
 				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(clone_normal_Movement_Going_t6_opCall,0)
+				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(registerWrite.o_stopOp,0)
 		CALL__clone_normal_Movement_Exploring_entry(id__,
 				    const_pre_pkg_MovementPkg_sim_Movement_lv,
 				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(clone_normal_Movement_Exploring_entryCall,0)
-		CALL__clone_normal_Movement_AvoidingAgain_t13_op(id__,
+		CALL__moveTowards(id__,
 				    const_pre_pkg_MovementPkg_sim_Movement_lv,
 				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(clone_normal_Movement_AvoidingAgain_t13_opCall,0)
+				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod,
+					param_a) = EDeadline(registerWrite.o_moveTowards.param_a,0)
+		CALL__clone_normal_Movement_Avoiding_entry(id__,
+				    const_pre_pkg_MovementPkg_sim_Movement_lv,
+				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(clone_normal_Movement_Avoiding_entryCall,0)
+		CALL__clone_normal_Movement_Going_t6_op(id__,
+				    const_pre_pkg_MovementPkg_sim_Movement_lv,
+				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(clone_normal_Movement_Going_t6_opCall,0)
+		CALL__reverse(id__,
+				    const_pre_pkg_MovementPkg_sim_Movement_lv,
+				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(registerWrite.o_reverse,0)
 		CALL__changeDirection(id__,
 				    const_pre_pkg_MovementPkg_sim_Movement_lv,
 				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
@@ -4064,67 +4086,51 @@ exports
 				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(clone_normal_Movement_Found_entryCall,0)
-		CALL__clone_normal_Movement_AvoidingAgain_t12_op(id__,
-				    const_pre_pkg_MovementPkg_sim_Movement_lv,
-				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(clone_normal_Movement_AvoidingAgain_t12_opCall,0)
-		CALL__reverse(id__,
-				    const_pre_pkg_MovementPkg_sim_Movement_lv,
-				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(registerWrite.o_reverse,0)
-		CALL__clone_normal_Movement_Avoiding_entry(id__,
-				    const_pre_pkg_MovementPkg_sim_Movement_lv,
-				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(clone_normal_Movement_Avoiding_entryCall,0)
-		CALL__clone_normal_Movement_Exploring_t21_op(id__,
-				    const_pre_pkg_MovementPkg_sim_Movement_lv,
-				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(clone_normal_Movement_Exploring_t21_opCall,0)
 		CALL__moveForward(id__,
 				    const_pre_pkg_MovementPkg_sim_Movement_lv,
 				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(registerWrite.o_moveForward,0)
-		CALL__stopOp(id__,
+		CALL__clone_normal_Movement_AvoidingAgain_t12_op(id__,
 				    const_pre_pkg_MovementPkg_sim_Movement_lv,
 				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(registerWrite.o_stopOp,0)
-		CALL__moveTowards(id__,
+				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(clone_normal_Movement_AvoidingAgain_t12_opCall,0)
+		CALL__clone_normal_Movement_TryingAgain_t11_op(id__,
 				    const_pre_pkg_MovementPkg_sim_Movement_lv,
 				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod,
-					param_a) = EDeadline(registerWrite.o_moveTowards.param_a,0)
+				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(clone_normal_Movement_TryingAgain_t11_opCall,0)
+		CALL__clone_normal_Movement_AvoidingAgain_t13_op(id__,
+				    const_pre_pkg_MovementPkg_sim_Movement_lv,
+				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = EDeadline(clone_normal_Movement_AvoidingAgain_t13_opCall,0)
 		
 		-- END of Operation calls --
 	
-		datatype SOutputEvents = SOutput_Movement_stopOp
-			| SOutput_Movement_flag
-			| SOutput_Movement_moveForward
-			| SOutput_Movement_reverse
+		datatype SOutputEvents = SOutput_Movement_reverse
+			| SOutput_Movement_stopOp
 			| SOutput_Movement_moveTowards
+			| SOutput_Movement_moveForward
 			| SOutput_Movement_changeDirection
+			| SOutput_Movement_flag
 		
 		cycle(cycle_pre_pkg_MovementPkg_sim_Movement_Movement) =
 			let
-				project(o_stopOp) = SOutput_Movement_stopOp
-				project(o_flag) = SOutput_Movement_flag
-				project(o_moveForward) = SOutput_Movement_moveForward
 				project(o_reverse) = SOutput_Movement_reverse
+				project(o_stopOp) = SOutput_Movement_stopOp
 				project(o_moveTowards.x__) = SOutput_Movement_moveTowards
+				project(o_moveForward) = SOutput_Movement_moveForward
 				project(o_changeDirection.x__) = SOutput_Movement_changeDirection
+				project(o_flag) = SOutput_Movement_flag
 		
 				Cycle =
 					Deadline(
 						(registerRead.i_resume?x__ -> SKIP
 							||| registerRead.i_obstacle?x__ -> SKIP
-							||| registerRead.i_odometer?x__ -> SKIP
 							||| registerRead.i_turn?x__ -> SKIP
+							||| registerRead.i_odometer?x__ -> SKIP
 							||| registerRead.i_stop?x__ -> SKIP);
 						startexec -> CollectOutputs(SOutputEvents),0);
 					TimeOut_1(terminate -> SKIP,WAIT(cycle_pre_pkg_MovementPkg_sim_Movement_Movement-1);Cycle)
@@ -4212,14 +4218,18 @@ exports
 				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = ((let
-			Trans = share__choice(get_d1?d1 -> get_stop?stop -> get_obstacleF?obstacleF -> get_turnF?turnF -> get_stopF?stopF -> get_resumeF?resumeF -> get_d0?d0 -> get_resume?resume -> get_obstacle?obstacle -> get_turn?turn -> TimeOut_1(
+			Trans = share__choice(get_CLID_T?T:CLID_T_clock_type(id__,
+					          const_pre_pkg_MovementPkg_sim_Movement_lv,
+					          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+					          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+					          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) -> get_turnF?turnF -> get_d1?d1 -> get_obstacleF?obstacleF -> get_turn?turn -> get_resumeF?resumeF -> get_obstacle?obstacle -> get_stopF?stopF -> get_d0?d0 -> get_resume?resume -> get_stop?stop -> TimeOut_1(
 				 (share__ -> SKIP
 				 [] dbisim((true)&(internal__!NID_i1 -> SKIP ;  ((((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Exploring::enter -> SKIP))))
 				 [] dbisim((((member(resume,{true}) and resumeF)))&(internal__!NID_Exploring -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Exploring::enter -> SKIP)))
+				  	X) ; ((share__choice(true & (share__choice(set_resumeF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Exploring::enter -> SKIP)))
 				 [] dbisim((((member(obstacle,{true.l | l <- pre_pkg_main_sim_Loc}) and obstacleF)))&(internal__!NID_Exploring -> SKIP ; get_obstacle?b__?x__ -> set_l!x__ -> SKIP
 				 ; share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
@@ -4231,18 +4241,18 @@ exports
 				  			    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				  			    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 				  			    const_pre_pkg_MovementPkg_sim_Movement_outPeriod
-				  			))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Avoiding::enter -> SKIP)))
+				  			);share__choice(true & (share__choice(set_obstacleF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Avoiding::enter -> SKIP)))
 				 [] dbisim((((member(stop,{true}) and stopF)))&(internal__!NID_Exploring -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Found::enter -> SKIP)))
+				  	X) ; ((share__choice(true & (share__choice(set_stopF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Found::enter -> SKIP)))
 				 [] dbisim((((member(turn,{true.a | a <- core_real}) and turnF)))&(internal__!NID_Exploring -> SKIP ; get_turn?b__?x__ -> set_a!x__ -> SKIP
 				 ; share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Going::enter -> SKIP)))
+				  	X) ; ((share__choice(true & (share__choice(set_turnF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Going::enter -> SKIP)))
 				 [] dbisim((true)&(internal__!NID_Found -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
@@ -4253,7 +4263,7 @@ exports
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Going::enter -> SKIP)))
+				  	X) ; ((share__choice(true & (share__choice(set_turnF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Going::enter -> SKIP)))
 				 [] dbisim((((member(obstacle,{true.l | l <- pre_pkg_main_sim_Loc}) and obstacleF)))&(internal__!NID_Going -> SKIP ; get_obstacle?b__?x__ -> set_l!x__ -> SKIP
 				 ; share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
@@ -4265,43 +4275,44 @@ exports
 				  			    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				  			    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 				  			    const_pre_pkg_MovementPkg_sim_Movement_outPeriod
-				  			))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Avoiding::enter -> SKIP)))
+				  			);share__choice(true & (share__choice(set_obstacleF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Avoiding::enter -> SKIP)))
 				 [] dbisim((((member(stop,{true}) and stopF)))&(internal__!NID_Going -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Found::enter -> SKIP)))
-				 [] dbisim((true)&(internal__!NID_Avoiding -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
+				  	X) ; ((share__choice(true & (share__choice(set_stopF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Found::enter -> SKIP)))
+				 [] dbisim(((((member(turn,{true.a | a <- core_real}) and turnF)) and (T>const_pre_pkg_MovementPkg_sim_Movement_evadeTime)))&(internal__!NID_Avoiding -> SKIP ; get_turn?b__?x__ -> set_a!x__ -> SKIP
+				 ; share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; TryingAgain::enter -> SKIP)))
-				 [] dbisim((true)&(internal__!NID_Avoiding -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
+				  	X) ; ((share__choice(true & (share__choice(set_turnF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; TryingAgain::enter -> SKIP)))
+				 [] dbisim(((((member(stop,{true}) and stopF)) and (T>const_pre_pkg_MovementPkg_sim_Movement_evadeTime)))&(internal__!NID_Avoiding -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Found::enter -> SKIP)))
-				 [] dbisim((true)&(internal__!NID_Avoiding -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
+				  	X) ; ((share__choice(true & (share__choice(set_stopF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Found::enter -> SKIP)))
+				 [] dbisim(((((member(resume,{true}) and resumeF)) and (T>const_pre_pkg_MovementPkg_sim_Movement_evadeTime)))&(internal__!NID_Avoiding -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Exploring::enter -> SKIP)))
+				  	X) ; ((share__choice(true & (share__choice(set_resumeF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Exploring::enter -> SKIP)))
 				 [] dbisim((((member(resume,{true}) and resumeF)))&(internal__!NID_TryingAgain -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Exploring::enter -> SKIP)))
+				  	X) ; ((share__choice(true & (share__choice(set_resumeF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Exploring::enter -> SKIP)))
 				 [] dbisim((((member(turn,{true.a | a <- core_real}) and turnF)))&(internal__!NID_TryingAgain -> SKIP ; get_turn?b__?x__ -> set_a!x__ -> SKIP
 				 ; share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; TryingAgain::enter -> SKIP)))
+				  	X) ; ((share__choice(true & (share__choice(set_turnF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; TryingAgain::enter -> SKIP)))
 				 [] dbisim((((member(stop,{true}) and stopF)))&(internal__!NID_TryingAgain -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Found::enter -> SKIP)))
+				  	X) ; ((share__choice(true & (share__choice(set_stopF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Found::enter -> SKIP)))
 				 [] dbisim((((member(obstacle,{true.l | l <- pre_pkg_main_sim_Loc}) and obstacleF)))&(internal__!NID_TryingAgain -> SKIP ; get_obstacle?b__?x__ -> set_l!x__ -> SKIP
 				 ; share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
@@ -4313,12 +4324,12 @@ exports
 				  			    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				  			    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 				  			    const_pre_pkg_MovementPkg_sim_Movement_outPeriod
-				  			))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; AvoidingAgain::enter -> SKIP)))
+				  			);share__choice(true & (share__choice(set_obstacleF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; AvoidingAgain::enter -> SKIP)))
 				 [] dbisim((((member(stop,{true}) and stopF)))&(internal__!NID_AvoidingAgain -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Found::enter -> SKIP)))
+				  	X) ; ((share__choice(true & (share__choice(set_stopF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Found::enter -> SKIP)))
 				 [] dbisim(((Minus(d1, d0, core_real)>const_pre_pkg_MovementPkg_sim_Movement_stuckDist))&(internal__!NID_AvoidingAgain -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
@@ -4345,22 +4356,23 @@ exports
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Exploring::enter -> SKIP)))
-				 [] dbisim((true)&(internal__!NID_GettingOut -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
+				  	X) ; ((share__choice(true & (share__choice(set_resumeF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Exploring::enter -> SKIP)))
+				 [] dbisim(((((member(turn,{true.a | a <- core_real}) and turnF)) and (T>const_pre_pkg_MovementPkg_sim_Movement_outPeriod)))&(internal__!NID_GettingOut -> SKIP ; get_turn?b__?x__ -> set_a!x__ -> SKIP
+				 ; share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Going::enter -> SKIP)))
-				 [] dbisim((true)&(internal__!NID_GettingOut -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
+				  	X) ; ((share__choice(true & (share__choice(set_turnF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Going::enter -> SKIP)))
+				 [] dbisim(((((member(stop,{true}) and stopF)) and (T>const_pre_pkg_MovementPkg_sim_Movement_outPeriod)))&(internal__!NID_GettingOut -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Found::enter -> SKIP)))
-				 [] dbisim((true)&(internal__!NID_GettingOut -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
+				  	X) ; ((share__choice(true & (share__choice(set_stopF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Found::enter -> SKIP)))
+				 [] dbisim(((((member(resume,{true}) and resumeF)) and (T>const_pre_pkg_MovementPkg_sim_Movement_outPeriod)))&(internal__!NID_GettingOut -> SKIP ;  share__choice(exit -> SKIP) ; ((let 
 				 	X = share__choice(exited -> SKIP [] endexec -> Y)
 				 	Y = share__choice(exited -> SKIP [] startexec -> X)
 				  within
-				  	X) ; ((SKIP)[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Exploring::enter -> SKIP)))
+				  	X) ; ((share__choice(true & (share__choice(set_resumeF!false -> SKIP))))[[ endexec <- endexec_action, startexec <- startexec_action ]]) ; Exploring::enter -> SKIP)))
 				 []
 				 (exit -> SKIP ; share__choice(exited -> terminate -> SKIP))
 				 []
@@ -4486,14 +4498,15 @@ exports
 						 [[i1::interrupt <- x__ | x__ <- {|internal__.NID_i1|}]]
 						 )
 						  [[ share__ <- x__ | x__ <- {| share__ |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_resumeF <- setL_resumeF,set_d0 <- setL_d0]]
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_turnF <- setL_turnF,set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_d0 <- setL_d0]]
 						 )
 						 [| union(union(union(flowevts,transSync),{|terminate,endexec,startexec|}),{|share__
+						 			,clockResetL.CLID_T
+						 			,setL_turnF
 						 			,setL_d1
 						 			,setL_obstacleF
-						 			,setL_turnF
-						 			,setL_stopF
 						 			,setL_resumeF
+						 			,setL_stopF
 						 			,setL_d0
 						|}) |]
 						 ((i1::enter -> Transitions(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
@@ -4501,9 +4514,9 @@ exports
 						 		    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						 		    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						 		    const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,setL_turnF,setL_stopF,setL_resumeF,setL_d0 |} ]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_turnF,setL_d1,setL_obstacleF,setL_resumeF,setL_stopF,setL_d0 |} ]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_resumeF <- set_resumeF,setL_d0 <- set_d0]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_turnF <- set_turnF,setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_d0 <- set_d0]]
 						)
 					)
 					 \ hideSet)
@@ -4529,7 +4542,7 @@ exports
 				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
 			dbisim((let
-				stateClockSync = {|get_CLID_TryingAgain,TryingAgain::entered,get_CLID_GettingOut,GettingOut::entered,get_CLID_Found,Found::entered,get_CLID_Going,Going::entered,get_CLID_Avoiding,Avoiding::entered,get_CLID_Exploring,Exploring::entered,get_CLID_AvoidingAgain,AvoidingAgain::entered|}
+				stateClockSync = {|get_CLID_Found,Found::entered,get_CLID_Going,Going::entered,get_CLID_AvoidingAgain,AvoidingAgain::entered,get_CLID_TryingAgain,TryingAgain::entered,get_CLID_Avoiding,Avoiding::entered,get_CLID_GettingOut,GettingOut::entered,get_CLID_Exploring,Exploring::entered|}
 			 within
 				(MachineBody(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
 						    const_pre_pkg_MovementPkg_sim_Movement_lv,
@@ -4549,7 +4562,7 @@ exports
 				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
 			dbisim((let
-				stateClockSync = {|get_CLID_TryingAgain,TryingAgain::entered,get_CLID_GettingOut,GettingOut::entered,get_CLID_Found,Found::entered,get_CLID_Going,Going::entered,get_CLID_Avoiding,Avoiding::entered,get_CLID_Exploring,Exploring::entered,get_CLID_AvoidingAgain,AvoidingAgain::entered|}
+				stateClockSync = {|get_CLID_Found,Found::entered,get_CLID_Going,Going::entered,get_CLID_AvoidingAgain,AvoidingAgain::entered,get_CLID_TryingAgain,TryingAgain::entered,get_CLID_Avoiding,Avoiding::entered,get_CLID_GettingOut,GettingOut::entered,get_CLID_Exploring,Exploring::entered|}
 			 within
 				(dbisim(
 					sbisim(
@@ -4570,21 +4583,21 @@ exports
 																				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 																				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 																				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
-																		[| {|get_CLID_AvoidingAgain,AvoidingAgain::entered,terminate|} |]
-																		dbisim(Clock_CLID_AvoidingAgain(id__,0,
+																		[| {|get_CLID_Exploring,Exploring::entered,terminate|} |]
+																		dbisim(Clock_CLID_Exploring(id__,0,
 																				          const_pre_pkg_MovementPkg_sim_Movement_lv,
 																				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 																				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 																				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-																	)\{|get_CLID_AvoidingAgain|}
+																	)\{|get_CLID_Exploring|}
 																)
-																[| {|get_CLID_Exploring,Exploring::entered,terminate|} |]
-																dbisim(Clock_CLID_Exploring(id__,0,
+																[| {|get_CLID_GettingOut,GettingOut::entered,terminate|} |]
+																dbisim(Clock_CLID_GettingOut(id__,0,
 																		          const_pre_pkg_MovementPkg_sim_Movement_lv,
 																		          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 																		          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 																		          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-															)\{|get_CLID_Exploring|}
+															)\{|get_CLID_GettingOut|}
 														)
 														[| {|get_CLID_Avoiding,Avoiding::entered,terminate|} |]
 														dbisim(Clock_CLID_Avoiding(id__,0,
@@ -4594,37 +4607,37 @@ exports
 																          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
 													)\{|get_CLID_Avoiding|}
 												)
-												[| {|get_CLID_Going,Going::entered,terminate|} |]
-												dbisim(Clock_CLID_Going(id__,0,
+												[| {|get_CLID_TryingAgain,TryingAgain::entered,terminate|} |]
+												dbisim(Clock_CLID_TryingAgain(id__,0,
 														          const_pre_pkg_MovementPkg_sim_Movement_lv,
 														          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 														          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 														          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-											)\{|get_CLID_Going|}
+											)\{|get_CLID_TryingAgain|}
 										)
-										[| {|get_CLID_Found,Found::entered,terminate|} |]
-										dbisim(Clock_CLID_Found(id__,0,
+										[| {|get_CLID_AvoidingAgain,AvoidingAgain::entered,terminate|} |]
+										dbisim(Clock_CLID_AvoidingAgain(id__,0,
 												          const_pre_pkg_MovementPkg_sim_Movement_lv,
 												          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 												          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 												          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-									)\{|get_CLID_Found|}
+									)\{|get_CLID_AvoidingAgain|}
 								)
-								[| {|get_CLID_GettingOut,GettingOut::entered,terminate|} |]
-								dbisim(Clock_CLID_GettingOut(id__,0,
+								[| {|get_CLID_Going,Going::entered,terminate|} |]
+								dbisim(Clock_CLID_Going(id__,0,
 										          const_pre_pkg_MovementPkg_sim_Movement_lv,
 										          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 										          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 										          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-							)\{|get_CLID_GettingOut|}
+							)\{|get_CLID_Going|}
 						)
-						[| {|get_CLID_TryingAgain,TryingAgain::entered,terminate|} |]
-						dbisim(Clock_CLID_TryingAgain(id__,0,
+						[| {|get_CLID_Found,Found::entered,terminate|} |]
+						dbisim(Clock_CLID_Found(id__,0,
 								          const_pre_pkg_MovementPkg_sim_Movement_lv,
 								          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 								          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 								          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-					)\{|get_CLID_TryingAgain|}
+					)\{|get_CLID_Found|}
 				)
 				) \ union(stateClockSync,enteredSS)
 			)
@@ -4850,14 +4863,15 @@ exports
 						 [[i1::interrupt <- x__ | x__ <- {|internal__.NID_i1|}]]
 						 )
 						  [[ share__ <- x__ | x__ <- {| share__ |} ]] 
-						  [[set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,set_turnF <- setL_turnF,set_stopF <- setL_stopF,set_resumeF <- setL_resumeF,set_d0 <- setL_d0]]
+						  [[clockReset.CLID_T <- clockResetL.CLID_T,set_turnF <- setL_turnF,set_d1 <- setL_d1,set_obstacleF <- setL_obstacleF,set_resumeF <- setL_resumeF,set_stopF <- setL_stopF,set_d0 <- setL_d0]]
 						 )
 						 [| union(union(union(flowevts,transSync),{|terminate,endexec,startexec|}),{|share__
+						 			,clockResetL.CLID_T
+						 			,setL_turnF
 						 			,setL_d1
 						 			,setL_obstacleF
-						 			,setL_turnF
-						 			,setL_stopF
 						 			,setL_resumeF
+						 			,setL_stopF
 						 			,setL_d0
 						|}) |]
 						 ((i1::enter -> Transitions(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
@@ -4865,9 +4879,9 @@ exports
 						 		    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						 		    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						 		    const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-						  [[ share__ <- x__ | x__ <- {| share__,setL_d1,setL_obstacleF,setL_turnF,setL_stopF,setL_resumeF,setL_d0 |} ]]
+						  [[ share__ <- x__ | x__ <- {| share__,clockResetL.CLID_T,setL_turnF,setL_d1,setL_obstacleF,setL_resumeF,setL_stopF,setL_d0 |} ]]
 						 )
-						)[[setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,setL_turnF <- set_turnF,setL_stopF <- set_stopF,setL_resumeF <- set_resumeF,setL_d0 <- set_d0]]
+						)[[clockResetL.CLID_T <- clockReset.CLID_T,setL_turnF <- set_turnF,setL_d1 <- set_d1,setL_obstacleF <- set_obstacleF,setL_resumeF <- set_resumeF,setL_stopF <- set_stopF,setL_d0 <- set_d0]]
 						)
 					)
 					 \ hideSet)
@@ -4893,7 +4907,7 @@ exports
 				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
 			dbisim((let
-				stateClockSync = {|get_CLID_TryingAgain,TryingAgain::entered,get_CLID_GettingOut,GettingOut::entered,get_CLID_Found,Found::entered,get_CLID_Going,Going::entered,get_CLID_Avoiding,Avoiding::entered,get_CLID_Exploring,Exploring::entered,get_CLID_AvoidingAgain,AvoidingAgain::entered|}
+				stateClockSync = {|get_CLID_Found,Found::entered,get_CLID_Going,Going::entered,get_CLID_AvoidingAgain,AvoidingAgain::entered,get_CLID_TryingAgain,TryingAgain::entered,get_CLID_Avoiding,Avoiding::entered,get_CLID_GettingOut,GettingOut::entered,get_CLID_Exploring,Exploring::entered|}
 			 within
 				(MachineBody_VS_O(id__,cycle_pre_pkg_MovementPkg_sim_Movement_Movement,
 						    const_pre_pkg_MovementPkg_sim_Movement_lv,
@@ -4913,7 +4927,7 @@ exports
 				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
 			dbisim((let
-				stateClockSync = {|get_CLID_TryingAgain,TryingAgain::entered,get_CLID_GettingOut,GettingOut::entered,get_CLID_Found,Found::entered,get_CLID_Going,Going::entered,get_CLID_Avoiding,Avoiding::entered,get_CLID_Exploring,Exploring::entered,get_CLID_AvoidingAgain,AvoidingAgain::entered|}
+				stateClockSync = {|get_CLID_Found,Found::entered,get_CLID_Going,Going::entered,get_CLID_AvoidingAgain,AvoidingAgain::entered,get_CLID_TryingAgain,TryingAgain::entered,get_CLID_Avoiding,Avoiding::entered,get_CLID_GettingOut,GettingOut::entered,get_CLID_Exploring,Exploring::entered|}
 			 within
 				(dbisim(
 					sbisim(
@@ -4934,21 +4948,21 @@ exports
 																				    const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 																				    const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 																				    const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
-																		[| {|get_CLID_AvoidingAgain,AvoidingAgain::entered,terminate|} |]
-																		dbisim(Clock_CLID_AvoidingAgain(id__,0,
+																		[| {|get_CLID_Exploring,Exploring::entered,terminate|} |]
+																		dbisim(Clock_CLID_Exploring(id__,0,
 																				          const_pre_pkg_MovementPkg_sim_Movement_lv,
 																				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 																				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 																				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-																	)\{|get_CLID_AvoidingAgain|}
+																	)\{|get_CLID_Exploring|}
 																)
-																[| {|get_CLID_Exploring,Exploring::entered,terminate|} |]
-																dbisim(Clock_CLID_Exploring(id__,0,
+																[| {|get_CLID_GettingOut,GettingOut::entered,terminate|} |]
+																dbisim(Clock_CLID_GettingOut(id__,0,
 																		          const_pre_pkg_MovementPkg_sim_Movement_lv,
 																		          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 																		          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 																		          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-															)\{|get_CLID_Exploring|}
+															)\{|get_CLID_GettingOut|}
 														)
 														[| {|get_CLID_Avoiding,Avoiding::entered,terminate|} |]
 														dbisim(Clock_CLID_Avoiding(id__,0,
@@ -4958,37 +4972,37 @@ exports
 																          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
 													)\{|get_CLID_Avoiding|}
 												)
-												[| {|get_CLID_Going,Going::entered,terminate|} |]
-												dbisim(Clock_CLID_Going(id__,0,
+												[| {|get_CLID_TryingAgain,TryingAgain::entered,terminate|} |]
+												dbisim(Clock_CLID_TryingAgain(id__,0,
 														          const_pre_pkg_MovementPkg_sim_Movement_lv,
 														          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 														          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 														          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-											)\{|get_CLID_Going|}
+											)\{|get_CLID_TryingAgain|}
 										)
-										[| {|get_CLID_Found,Found::entered,terminate|} |]
-										dbisim(Clock_CLID_Found(id__,0,
+										[| {|get_CLID_AvoidingAgain,AvoidingAgain::entered,terminate|} |]
+										dbisim(Clock_CLID_AvoidingAgain(id__,0,
 												          const_pre_pkg_MovementPkg_sim_Movement_lv,
 												          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 												          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 												          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-									)\{|get_CLID_Found|}
+									)\{|get_CLID_AvoidingAgain|}
 								)
-								[| {|get_CLID_GettingOut,GettingOut::entered,terminate|} |]
-								dbisim(Clock_CLID_GettingOut(id__,0,
+								[| {|get_CLID_Going,Going::entered,terminate|} |]
+								dbisim(Clock_CLID_Going(id__,0,
 										          const_pre_pkg_MovementPkg_sim_Movement_lv,
 										          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 										          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 										          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-							)\{|get_CLID_GettingOut|}
+							)\{|get_CLID_Going|}
 						)
-						[| {|get_CLID_TryingAgain,TryingAgain::entered,terminate|} |]
-						dbisim(Clock_CLID_TryingAgain(id__,0,
+						[| {|get_CLID_Found,Found::entered,terminate|} |]
+						dbisim(Clock_CLID_Found(id__,0,
 								          const_pre_pkg_MovementPkg_sim_Movement_lv,
 								          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 								          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 								          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-					)\{|get_CLID_TryingAgain|}
+					)\{|get_CLID_Found|}
 				)
 				) \ diff(union(stateClockSync,enteredSS),enteredSS)
 			)
@@ -5313,60 +5327,6 @@ exports
 		
 		clockSync = {|get_CLID_T,clockReset.CLID_T|}
 		
-		Clock_CLID_TryingAgain(id__,x__,
-				          const_pre_pkg_MovementPkg_sim_Movement_lv,
-				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
-			TimeOut_1(
-				TryingAgain::entered -> Clock_CLID_TryingAgain(id__,0,
-						          const_pre_pkg_MovementPkg_sim_Movement_lv,
-						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
-				[]
-				get_CLID_TryingAgain!x__ -> Clock_CLID_TryingAgain(id__,x__,
-						          const_pre_pkg_MovementPkg_sim_Movement_lv,
-						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
-				[]
-				terminate -> SKIP,Clock_CLID_TryingAgain(id__,clock_type_plus(x__,1,CLID_TryingAgain_clock_type(id__,
-						          const_pre_pkg_MovementPkg_sim_Movement_lv,
-						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)),
-						          const_pre_pkg_MovementPkg_sim_Movement_lv,
-						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-		Clock_CLID_GettingOut(id__,x__,
-				          const_pre_pkg_MovementPkg_sim_Movement_lv,
-				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
-			TimeOut_1(
-				GettingOut::entered -> Clock_CLID_GettingOut(id__,0,
-						          const_pre_pkg_MovementPkg_sim_Movement_lv,
-						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
-				[]
-				get_CLID_GettingOut!x__ -> Clock_CLID_GettingOut(id__,x__,
-						          const_pre_pkg_MovementPkg_sim_Movement_lv,
-						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
-				[]
-				terminate -> SKIP,Clock_CLID_GettingOut(id__,clock_type_plus(x__,1,CLID_GettingOut_clock_type(id__,
-						          const_pre_pkg_MovementPkg_sim_Movement_lv,
-						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)),
-						          const_pre_pkg_MovementPkg_sim_Movement_lv,
-						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
 		Clock_CLID_Found(id__,x__,
 				          const_pre_pkg_MovementPkg_sim_Movement_lv,
 				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
@@ -5421,6 +5381,60 @@ exports
 						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
+		Clock_CLID_AvoidingAgain(id__,x__,
+				          const_pre_pkg_MovementPkg_sim_Movement_lv,
+				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
+			TimeOut_1(
+				AvoidingAgain::entered -> Clock_CLID_AvoidingAgain(id__,0,
+						          const_pre_pkg_MovementPkg_sim_Movement_lv,
+						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
+				[]
+				get_CLID_AvoidingAgain!x__ -> Clock_CLID_AvoidingAgain(id__,x__,
+						          const_pre_pkg_MovementPkg_sim_Movement_lv,
+						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
+				[]
+				terminate -> SKIP,Clock_CLID_AvoidingAgain(id__,clock_type_plus(x__,1,CLID_AvoidingAgain_clock_type(id__,
+						          const_pre_pkg_MovementPkg_sim_Movement_lv,
+						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)),
+						          const_pre_pkg_MovementPkg_sim_Movement_lv,
+						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
+		Clock_CLID_TryingAgain(id__,x__,
+				          const_pre_pkg_MovementPkg_sim_Movement_lv,
+				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
+			TimeOut_1(
+				TryingAgain::entered -> Clock_CLID_TryingAgain(id__,0,
+						          const_pre_pkg_MovementPkg_sim_Movement_lv,
+						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
+				[]
+				get_CLID_TryingAgain!x__ -> Clock_CLID_TryingAgain(id__,x__,
+						          const_pre_pkg_MovementPkg_sim_Movement_lv,
+						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
+				[]
+				terminate -> SKIP,Clock_CLID_TryingAgain(id__,clock_type_plus(x__,1,CLID_TryingAgain_clock_type(id__,
+						          const_pre_pkg_MovementPkg_sim_Movement_lv,
+						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)),
+						          const_pre_pkg_MovementPkg_sim_Movement_lv,
+						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
 		Clock_CLID_Avoiding(id__,x__,
 				          const_pre_pkg_MovementPkg_sim_Movement_lv,
 				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
@@ -5440,6 +5454,33 @@ exports
 						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
 				[]
 				terminate -> SKIP,Clock_CLID_Avoiding(id__,clock_type_plus(x__,1,CLID_Avoiding_clock_type(id__,
+						          const_pre_pkg_MovementPkg_sim_Movement_lv,
+						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)),
+						          const_pre_pkg_MovementPkg_sim_Movement_lv,
+						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
+		Clock_CLID_GettingOut(id__,x__,
+				          const_pre_pkg_MovementPkg_sim_Movement_lv,
+				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
+			TimeOut_1(
+				GettingOut::entered -> Clock_CLID_GettingOut(id__,0,
+						          const_pre_pkg_MovementPkg_sim_Movement_lv,
+						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
+				[]
+				get_CLID_GettingOut!x__ -> Clock_CLID_GettingOut(id__,x__,
+						          const_pre_pkg_MovementPkg_sim_Movement_lv,
+						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
+				[]
+				terminate -> SKIP,Clock_CLID_GettingOut(id__,clock_type_plus(x__,1,CLID_GettingOut_clock_type(id__,
 						          const_pre_pkg_MovementPkg_sim_Movement_lv,
 						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
@@ -5475,51 +5516,12 @@ exports
 						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-		Clock_CLID_AvoidingAgain(id__,x__,
-				          const_pre_pkg_MovementPkg_sim_Movement_lv,
-				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = 
-			TimeOut_1(
-				AvoidingAgain::entered -> Clock_CLID_AvoidingAgain(id__,0,
-						          const_pre_pkg_MovementPkg_sim_Movement_lv,
-						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
-				[]
-				get_CLID_AvoidingAgain!x__ -> Clock_CLID_AvoidingAgain(id__,x__,
-						          const_pre_pkg_MovementPkg_sim_Movement_lv,
-						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)
-				[]
-				terminate -> SKIP,Clock_CLID_AvoidingAgain(id__,clock_type_plus(x__,1,CLID_AvoidingAgain_clock_type(id__,
-						          const_pre_pkg_MovementPkg_sim_Movement_lv,
-						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod)),
-						          const_pre_pkg_MovementPkg_sim_Movement_lv,
-						          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-						          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-						          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
 		
 		StateClocks(id__,
 				          const_pre_pkg_MovementPkg_sim_Movement_lv,
 				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = dbisim(Clock_CLID_TryingAgain(id__,0,
-				          const_pre_pkg_MovementPkg_sim_Movement_lv,
-				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-		[| { terminate } |] (
-		dbisim(Clock_CLID_GettingOut(id__,0,
-				          const_pre_pkg_MovementPkg_sim_Movement_lv,
-				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
-				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
-				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
-		[| { terminate } |] (
-		dbisim(Clock_CLID_Found(id__,0,
+				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod) = dbisim(Clock_CLID_Found(id__,0,
 				          const_pre_pkg_MovementPkg_sim_Movement_lv,
 				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
@@ -5531,19 +5533,31 @@ exports
 				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
 		[| { terminate } |] (
+		dbisim(Clock_CLID_AvoidingAgain(id__,0,
+				          const_pre_pkg_MovementPkg_sim_Movement_lv,
+				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
+		[| { terminate } |] (
+		dbisim(Clock_CLID_TryingAgain(id__,0,
+				          const_pre_pkg_MovementPkg_sim_Movement_lv,
+				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
+				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
+				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
+		[| { terminate } |] (
 		dbisim(Clock_CLID_Avoiding(id__,0,
 				          const_pre_pkg_MovementPkg_sim_Movement_lv,
 				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
 		[| { terminate } |] (
-		dbisim(Clock_CLID_Exploring(id__,0,
+		dbisim(Clock_CLID_GettingOut(id__,0,
 				          const_pre_pkg_MovementPkg_sim_Movement_lv,
 				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
 				          const_pre_pkg_MovementPkg_sim_Movement_outPeriod))
 		[| { terminate } |] (
-		dbisim(Clock_CLID_AvoidingAgain(id__,0,
+		dbisim(Clock_CLID_Exploring(id__,0,
 				          const_pre_pkg_MovementPkg_sim_Movement_lv,
 				          const_pre_pkg_MovementPkg_sim_Movement_evadeTime,
 				          const_pre_pkg_MovementPkg_sim_Movement_stuckDist,
@@ -5555,7 +5569,7 @@ exports
 		)
 		)
 		
-		stateClockSync = {|get_CLID_TryingAgain,TryingAgain::entered,get_CLID_GettingOut,GettingOut::entered,get_CLID_Found,Found::entered,get_CLID_Going,Going::entered,get_CLID_Avoiding,Avoiding::entered,get_CLID_Exploring,Exploring::entered,get_CLID_AvoidingAgain,AvoidingAgain::entered|}
+		stateClockSync = {|get_CLID_Found,Found::entered,get_CLID_Going,Going::entered,get_CLID_AvoidingAgain,AvoidingAgain::entered,get_CLID_TryingAgain,TryingAgain::entered,get_CLID_Avoiding,Avoiding::entered,get_CLID_GettingOut,GettingOut::entered,get_CLID_Exploring,Exploring::entered|}
 		
 		
 		-- Shared memory

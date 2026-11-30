@@ -258,22 +258,25 @@ stm Movement {
 		from Exploring
 		to Exploring
 		condition ( $ resume /\ resumeF )
+		action resumeF = false
 	}
 	transition t21 {
 		from Exploring
 		to Avoiding
 		condition ( $ obstacle ? l /\ obstacleF )
-		action clone_normal_Movement_Exploring_t21_op ( )
+		action clone_normal_Movement_Exploring_t21_op ( ); obstacleF=false
 	}
 	transition t15 {
 		from Exploring
 		to Found
 		condition ( $ stop /\ stopF )
+		action stopF = false
 	}
 	transition t2 {
 		from Exploring
 		to Going
 		condition ( $ turn ? a /\ turnF )
+		action turnF = false
 	}
 	transition t5 {
 		from Found
@@ -283,55 +286,68 @@ stm Movement {
 		from Going
 		to Going
 		condition ( $ turn ? a /\ turnF )
+		action turnF = false
 	}
 	transition t6 {
 		from Going
 		to Avoiding
 		condition ( $ obstacle ? l /\ obstacleF )
-		action clone_normal_Movement_Going_t6_op ( )
+		action clone_normal_Movement_Going_t6_op ( ); obstacleF = false
 	}
 	transition t4 {
 		from Going
 		to Found
 		condition ( $ stop /\ stopF )
+		action stopF = false
 	}
 	transition t7 {
 		from Avoiding
 		to TryingAgain
+		condition ($ turn ? a /\ turnF) /\  since ( T ) > evadeTime
+      action turnF = false
 	}
 	transition t18 {
 		from Avoiding
 		to Found
+	    condition ($stop /\ stopF) /\ since(T) > evadeTime	
+	    action stopF = false
+	
 	}
 	transition t19 {
 		from Avoiding
 		to Exploring
+		condition ($resume /\ resumeF) /\ since(T) > evadeTime
+		action resumeF = false
 	}
 	transition t10 {
 		from TryingAgain
 		to Exploring
 		condition ( $ resume /\ resumeF )
+		action resumeF = false
 	}
 	transition t8 {
 		from TryingAgain
 		to TryingAgain
 		condition ( $ turn ? a /\ turnF )
+		action turnF = false
 	}
 	transition t9 {
 		from TryingAgain
 		to Found
 		condition ( $ stop /\ stopF )
+		action stopF = false
 	}
 	transition t11 {
 		from TryingAgain
 		to AvoidingAgain
 		condition ( $ obstacle ? l /\ obstacleF )
-		action clone_normal_Movement_TryingAgain_t11_op ( )
+		action clone_normal_Movement_TryingAgain_t11_op ( ); obstacleF = false
 	}
 	transition t17 {
 		from AvoidingAgain
 		to Found
 		condition ( $ stop /\ stopF )
+		action stopF = false
 	}
 	transition t12 {
 		from AvoidingAgain
@@ -349,18 +365,25 @@ stm Movement {
 		from AvoidingAgain
 		to Exploring
 		condition ( $ resume /\ resumeF )
+		action resumeF = false
 	}
 	transition t14 {
 		from GettingOut
 		to Going
+		condition ($turn ? a /\ turnF) /\ since(T) > outPeriod
+		action turnF = false
 	}
 	transition t16 {
 		from GettingOut
 		to Found
+		condition ($stop /\ stopF) /\ since(T) > outPeriod
+		action stopF = false
 	}
 	transition t20 {
 		from GettingOut
 		to Exploring
+		condition ($resume /\ resumeF) /\ since(T) > outPeriod
+		action resumeF = false
 	}
 }
 

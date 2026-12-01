@@ -1,0 +1,42 @@
+
+--
+-- RoboSim generator version 3.1.0.202611032216
+-- Automatically generated on 30-11-2026 21:28:01
+--
+
+include "function_toolkit_defs.csp"
+include "relation_toolkit_defs.csp"
+include "set_toolkit_defs.csp"
+include "core_timed_defs.csp"
+include "sequence_toolkit_defs.csp"
+include "pre_pkg_main_sim_defs.csp"
+include "core_defs.csp"
+include "pre_pkg__sim_GasAnalysis.csp"
+include "pre_pkg__sim_defs.csp"
+include "state_timed_defs.csp"
+include "robochart_defs.csp"
+include "../instantiations.csp"
+
+transparent wbisim
+channel r__
+-- generate pre_pkg__sim_GasAnalysis
+P_pre_pkg__sim_GasAnalysis = let
+	cycle_pre_pkg__sim_GasAnalysis_GasAnalysis = 1
+	id__ = 0
+	
+	
+	
+within
+	pre_pkg__sim_GasAnalysis::O__(
+		id__,
+		const_pre_pkg__sim_GasAnalysis_thr
+	)
+assert P_pre_pkg__sim_GasAnalysis :[deadlock-free]	
+assert P_pre_pkg__sim_GasAnalysis;RUN({r__}) :[deadlock-free]
+assert P_pre_pkg__sim_GasAnalysis :[deterministic]
+assert P_pre_pkg__sim_GasAnalysis :[divergence-free]
+-- timed deadlock free
+assert prioritise(P_pre_pkg__sim_GasAnalysis[[tock<-tock,tock<-tock']],<diff(Events,{tock',tock}),{tock}>)\{tock} :[divergence free [FD]]
+
+-- timelock free
+assert RUN({tock}) ||| CHAOS(diff(Events,{|tock|})) [F= P_pre_pkg__sim_GasAnalysis

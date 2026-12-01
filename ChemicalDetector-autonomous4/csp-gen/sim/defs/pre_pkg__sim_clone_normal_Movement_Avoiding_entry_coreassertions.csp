@@ -1,0 +1,41 @@
+
+--
+-- RoboSim generator version 3.1.0.202611032216
+-- Automatically generated on 30-11-2026 21:28:02
+--
+
+include "function_toolkit_defs.csp"
+include "relation_toolkit_defs.csp"
+include "set_toolkit_defs.csp"
+include "core_timed_defs.csp"
+include "sequence_toolkit_defs.csp"
+include "pre_pkg_main_sim_defs.csp"
+include "core_defs.csp"
+include "pre_pkg__sim_clone_normal_Movement_Avoiding_entry.csp"
+include "pre_pkg__sim_defs.csp"
+include "state_timed_defs.csp"
+include "robochart_defs.csp"
+include "../instantiations.csp"
+
+transparent wbisim
+channel r__
+-- generate pre_pkg__sim_OP_clone_normal_Movement_Avoiding_entry
+P_pre_pkg__sim_OP_clone_normal_Movement_Avoiding_entry = let
+	id__ = 0
+	
+	
+	const_pre_pkg__sim_clone_normal_Movement_Avoiding_entry_evadeTime = 0
+	
+	
+within
+	pre_pkg__sim::OP_clone_normal_Movement_Avoiding_entry::O__(id__,
+			    const_pre_pkg__sim_clone_normal_Movement_Avoiding_entry_evadeTime)
+assert P_pre_pkg__sim_OP_clone_normal_Movement_Avoiding_entry :[deadlock-free]	
+assert P_pre_pkg__sim_OP_clone_normal_Movement_Avoiding_entry;RUN({r__}) :[deadlock-free]
+assert P_pre_pkg__sim_OP_clone_normal_Movement_Avoiding_entry :[deterministic]
+assert P_pre_pkg__sim_OP_clone_normal_Movement_Avoiding_entry :[divergence-free]
+-- timed deadlock free
+assert prioritise(P_pre_pkg__sim_OP_clone_normal_Movement_Avoiding_entry[[tock<-tock,tock<-tock']],<diff(Events,{tock',tock}),{tock}>)\{tock} :[divergence free [FD]]
+
+-- timelock free
+assert RUN({tock}) ||| CHAOS(diff(Events,{|tock|})) [F= P_pre_pkg__sim_OP_clone_normal_Movement_Avoiding_entry

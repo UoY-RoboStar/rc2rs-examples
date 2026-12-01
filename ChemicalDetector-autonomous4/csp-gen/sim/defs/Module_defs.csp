@@ -1,0 +1,44 @@
+
+--
+-- RoboSim generator version 3.1.0.202611032216
+-- Automatically generated on 30-11-2026 21:28:01
+--
+
+-- data definitions used by platform:/resource/ChemicalDetector-autonomous4/Module.rst
+datatype pre_pkg_main_sim_Status = pre_pkg_main_sim_Status_noGas | pre_pkg_main_sim_Status_gasD
+pre_pkg_main_sim_Status_is(pre_pkg_main_sim_Status_noGas,pre_pkg_main_sim_Status_noGas) = true
+pre_pkg_main_sim_Status_is(_,pre_pkg_main_sim_Status_noGas) = false
+pre_pkg_main_sim_Status_is(pre_pkg_main_sim_Status_gasD,pre_pkg_main_sim_Status_gasD) = true
+pre_pkg_main_sim_Status_is(_,pre_pkg_main_sim_Status_gasD) = false
+
+datatype pre_pkg_main_sim_Angle = pre_pkg_main_sim_Angle_Left | pre_pkg_main_sim_Angle_Right | pre_pkg_main_sim_Angle_Back | pre_pkg_main_sim_Angle_Front
+pre_pkg_main_sim_Angle_is(pre_pkg_main_sim_Angle_Left,pre_pkg_main_sim_Angle_Left) = true
+pre_pkg_main_sim_Angle_is(_,pre_pkg_main_sim_Angle_Left) = false
+pre_pkg_main_sim_Angle_is(pre_pkg_main_sim_Angle_Right,pre_pkg_main_sim_Angle_Right) = true
+pre_pkg_main_sim_Angle_is(_,pre_pkg_main_sim_Angle_Right) = false
+pre_pkg_main_sim_Angle_is(pre_pkg_main_sim_Angle_Back,pre_pkg_main_sim_Angle_Back) = true
+pre_pkg_main_sim_Angle_is(_,pre_pkg_main_sim_Angle_Back) = false
+pre_pkg_main_sim_Angle_is(pre_pkg_main_sim_Angle_Front,pre_pkg_main_sim_Angle_Front) = true
+pre_pkg_main_sim_Angle_is(_,pre_pkg_main_sim_Angle_Front) = false
+
+nametype pre_pkg_main_sim_GasSensor = (pre_pkg_main_sim_Chem,pre_pkg_main_sim_Intensity)
+pre_pkg_main_sim_GasSensor_c((c,i)) = c
+update_pre_pkg_main_sim_GasSensor_c((c,i),v__) = (v__,i)
+pre_pkg_main_sim_GasSensor_i((c,i)) = i
+update_pre_pkg_main_sim_GasSensor_i((c,i),v__) = (c,v__)
+datatype pre_pkg_main_sim_Loc = pre_pkg_main_sim_Loc_left | pre_pkg_main_sim_Loc_right | pre_pkg_main_sim_Loc_front
+pre_pkg_main_sim_Loc_is(pre_pkg_main_sim_Loc_left,pre_pkg_main_sim_Loc_left) = true
+pre_pkg_main_sim_Loc_is(_,pre_pkg_main_sim_Loc_left) = false
+pre_pkg_main_sim_Loc_is(pre_pkg_main_sim_Loc_right,pre_pkg_main_sim_Loc_right) = true
+pre_pkg_main_sim_Loc_is(_,pre_pkg_main_sim_Loc_right) = false
+pre_pkg_main_sim_Loc_is(pre_pkg_main_sim_Loc_front,pre_pkg_main_sim_Loc_front) = true
+pre_pkg_main_sim_Loc_is(_,pre_pkg_main_sim_Loc_front) = false
+
+
+pre_pre_pkg_main_sim_analysis(param_gs) = true
+pre_pre_pkg_main_sim_goreq(param_i1,param_i2) = true
+pre_pre_pkg_main_sim_intensity(param_gs) =  (length(param_gs)>0)
+pre_pre_pkg_main_sim_location(param_gs) =  (length(param_gs)>0)
+pre_pre_pkg_main_sim_angle(param_x) = true
+pre_pre_pkg_main_sim_card(param_A) = true
+	
